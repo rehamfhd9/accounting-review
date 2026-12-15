@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#7F1D3F">
+<meta property="og:title" content="منصة مذاكرة الدبلوم العالي">
+<meta property="og:description" content="كل المواد في رابط واحد: ملخص رقمي، ملخص للطباعة، واختبار تفاعلي. إعداد: رهام فهد الداود">
+<title>منصة مذاكرة الدبلوم العالي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Almarai:wght@300;400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FBF8F2;--surface:#FFFFFF;--ink:#3A2A2C;--muted:#7E6A6D;--line:#EADFD9;--soft:#F5EFE7;
+  --wine:#7F1D3F;--wine-d:#5E1430;--sand:#E9D8B8;
+  --t1:#7F1D3F;--t1-t:#F6E3E8;--t2:#9C5130;--t2-t:#F5E6DA;--t3:#3F6B5A;--t3-t:#E4EBDC;
+  --shadow:0 1px 2px rgba(75,27,33,.05),0 10px 28px rgba(75,27,33,.08);
+  --f:'Almarai','IBM Plex Sans Arabic',Tahoma,sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#1C1517;--surface:#261D20;--ink:#F3EAEC;--muted:#BBA9AD;--line:#3B2E32;--soft:#2E2427;
+  --t1:#EC9AB3;--t1-t:#3A2129;--t2:#E6A27F;--t2-t:#38261C;--t3:#94C4AE;--t3-t:#1E2D27;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.35);color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:980px;margin:0 auto;padding:18px max(16px,env(safe-area-inset-left)) 60px}
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:30px 26px 34px;color:#FBF8F2;
+  background:radial-gradient(ellipse 70% 90% at 100% 0%,rgba(233,216,184,.18),transparent 60%),linear-gradient(150deg,#8E2549 0%,var(--wine) 45%,var(--wine-d) 100%);
+  box-shadow:0 18px 44px rgba(94,20,48,.28)}
+.hero::before{content:"";position:absolute;inset:10px;border:1px solid rgba(233,216,184,.4);border-radius:18px;pointer-events:none}
+.hero::after{content:"";position:absolute;left:24px;right:24px;bottom:18px;height:10px;opacity:.55;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10'%3E%3Cpath d='M0 9L4 2L8 9Z' fill='%23E9D8B8'/%3E%3Cpath d='M12 2L15 5.5L12 9L9 5.5Z' fill='%23E9D8B8' opacity='.6'/%3E%3Cpath d='M16 9L20 2L24 9Z' fill='%23E9D8B8'/%3E%3C/svg%3E") center/24px 10px repeat-x}
+.hero .top{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:1}
+.eyebrow{font-size:13px;color:var(--sand);margin:0}
+.iconbtn{border:1px solid rgba(233,216,184,.45);background:rgba(255,255,255,.08);color:#FBF8F2;border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer}
+.hero h1{position:relative;z-index:1;margin:10px 0 4px;font-size:clamp(25px,5vw,34px);font-weight:800;line-height:1.35}
+.hero p.lede{position:relative;z-index:1;margin:0;color:#F1DDE3;font-size:15px}
+.stats{position:relative;z-index:1;display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.stat{background:rgba(255,255,255,.09);border:1px solid rgba(233,216,184,.32);border-radius:999px;padding:5px 14px;font-size:13.5px}
+.stat b{color:var(--sand);font-weight:800}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0 6px}
+.search{flex:1;min-width:220px;position:relative}
+.search input{width:100%;font:inherit;font-size:16px;padding:13px 44px 13px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);outline:none;box-shadow:var(--shadow)}
+.search input:focus{border-color:var(--t1)}
+.search svg{position:absolute;right:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:7px;border:none;border-radius:14px;padding:12px 16px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.wa{background:#1F7A4D;color:#fff}
+.btn.ghost{background:var(--surface);border:1.5px solid var(--line);color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin-top:16px}
+.sub{--c:var(--t1);--ct:var(--t1-t);background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px 20px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.sub.t2{--c:var(--t2);--ct:var(--t2-t)}.sub.t3{--c:var(--t3);--ct:var(--t3-t)}
+.sub::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--c)}
+.sub .hd{display:flex;align-items:flex-start;gap:12px}
+.mono{flex:none;width:48px;height:48px;border-radius:14px;background:var(--ct);color:var(--c);display:grid;place-items:center;font-weight:800;font-size:21px}
+.sub h2{margin:0;font-size:19px;font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+.sub .meta{font-size:12.5px;color:var(--muted)}
+.stt{display:inline-block;margin-inline-start:6px;font-size:15px;vertical-align:middle}
+.new{display:inline-block;margin-inline-start:6px;background:var(--c);color:#fff;border-radius:999px;padding:1px 9px;font-size:11.5px;font-weight:700;vertical-align:middle}
+:root[data-theme="dark"] .new{color:#1C1517}
+.sub p.desc{margin:10px 0 14px;font-size:14px;color:var(--muted);flex:1}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.act{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-decoration:none;border-radius:14px;padding:11px 6px;background:var(--ct);color:var(--c);font-weight:700;font-size:13.5px;border:1px solid transparent;transition:transform .15s,border-color .2s;text-align:center}
+.act:hover{border-color:var(--c)}
+.act:active{transform:scale(.96)}
+.act svg{width:22px;height:22px}
+.act.off{opacity:.38;pointer-events:none;filter:grayscale(.6)}
+.act.main{background:var(--c);color:#fff}
+:root[data-theme="dark"] .act.main{color:#1C1517}
+.extra{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px}
+.extra a{font-size:13px;color:var(--c);text-decoration:none;border-bottom:1px dashed var(--c)}
+.empty{text-align:center;color:var(--muted);padding:30px}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,120px);opacity:0;background:var(--wine);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;transition:.3s;z-index:9}
+.toast.on{transform:translate(-50%,0);opacity:1}
+.modal{position:fixed;inset:0;z-index:20;background:rgba(30,15,20,.45);display:flex;align-items:flex-end;justify-content:center}
+.modal[hidden]{display:none}
+.modal .sheet{background:var(--surface);width:100%;max-width:460px;border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+@media(min-width:600px){.modal{align-items:center}.modal .sheet{border-radius:22px}}
+.modal .mt{margin:0;font-weight:800;font-size:17px}.modal .ms{margin:0;color:var(--muted);font-size:14px}
+.modal .opt{display:flex;flex-direction:column;text-decoration:none;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink)}
+.modal .opt.c{border-color:var(--t1);background:var(--t1-t)}
+.modal .opt b{font-size:15.5px}.modal .opt span{font-size:13px;color:var(--muted)}
+.modal .x{font:inherit;font-weight:700;border:none;background:var(--soft);color:var(--ink);border-radius:12px;padding:10px;cursor:pointer}
+@media (max-width:420px){.hero{padding:26px 20px 32px}.acts{gap:6px}.act{font-size:12.5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="top"><p class="eyebrow" id="sub">الدبلوم العالي</p><button class="iconbtn" id="theme">الوضع الداكن</button></div>
+    <h1 id="title">منصة مذاكرة الدبلوم العالي</h1>
+    <p class="lede">كل مادة: ملخص رقمي، ونسخة للطباعة، واختبار تفاعلي.</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="tools">
+    <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="ابحثي عن مادة…" autocomplete="off"></label>
+    <button class="btn wa" id="share"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/></svg>مشاركة الرابط</button>
+    <button class="btn ghost" id="copy">نسخ الرابط</button>
+  </div>
+
+  <main class="grid" id="grid"></main>
+
+  <footer><span>إعداد: رهام فهد الداود</span><span id="upd"></span></footer>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal" id="prM" hidden><div class="sheet"><p class="mt" id="prT">نسخة الطباعة</p><p class="ms">اختاري النسخة المناسبة لطابعتك:</p>
+<a class="opt c" id="prC" href="#" target="_blank" rel="noopener"><b>ملوّنة</b><span>بألوان الملخص</span></a>
+<a class="opt" id="prB" href="#" target="_blank" rel="noopener"><b>أبيض وأسود</b><span>أوضح وأوفر حبرًا للطابعات العادية</span></a>
+<button class="x" data-x>إغلاق</button></div></div>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var th=null;try{th=localStorage.getItem('diploma-theme')}catch(e){}
+  if(!th&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)th='dark';
+  function setTh(t){document.documentElement.setAttribute('data-theme',t||'light');$('theme').textContent=t==='dark'?'الوضع الفاتح':'الوضع الداكن';try{localStorage.setItem('diploma-theme',t)}catch(e){}}
+  setTh(th||'light');
+  $('theme').onclick=function(){setTh(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')};
+  function toast(t){var x=$('toast');x.textContent=t;x.classList.add('on');setTimeout(function(){x.classList.remove('on')},2200)}
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var IC={
+    d:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M9 7h6M9 11h6M9 15h4"/></svg>',
+    p:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 8V3h10v5"/><rect x="3" y="8" width="18" height="9" rx="2"/><path d="M7 14h10v7H7z"/></svg>',
+    e:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h9"/></svg>'
+  };
+  function fmt(d){try{return new Date(d+'T12:00:00').toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}}
+  function enc(h){return h?h.replace(/ /g,'%20'):h}
+
+  function isReady(s){return s.status==='done'&&s.links&&Object.keys(s.links).length>0}
+  function nz(t){return String(t||'').replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0629/g,'\u0647').replace(/\u0649/g,'\u064A').replace(/[\u064B-\u065F\u0670\u0640]/g,'')}
+  function render(){
+    var D=window.DIPLOMA;if(!D){$('grid').innerHTML='<p class="empty">تعذّر تحميل قائمة المواد، حدّثي الصفحة.</p>';return}
+    $('title').textContent=D.title;$('sub').textContent=D.sub;document.title=D.title;
+    var S=D.subjects||[],nE=0;S.forEach(function(s){if(s.links.exam)nE++});
+    $('stats').innerHTML='<span class="stat">المواد: <b>'+S.length+'</b></span><span class="stat">جاهزة: <b>'+S.filter(isReady).length+'</b></span><span class="stat">قريبًا: <b>'+(S.length-S.filter(isReady).length)+'</b></span><span class="stat">آخر تحديث: <b>'+esc(fmt(D.updated))+'</b></span>';
+    $('upd').textContent='آخر تحديث: '+fmt(D.updated);
+    var q=nz($('q').value.trim()),h='';
+    S.map(function(s,i){return[s,i]}).sort(function(x,y){return(isReady(y[0])-isReady(x[0]))||(x[1]-y[1])}).map(function(x){return x[0]}).filter(function(s){return!q||nz(s.name).indexOf(q)>=0||nz(s.desc).indexOf(q)>=0||nz(s.kw).indexOf(q)>=0}).forEach(function(s){
+      var L=s.links||{};
+      function a(k,href,label,main){return'<a class="act'+(href?'':' off')+(main?' main':'')+'" '+(href?'href="'+esc(enc(href))+'"'+(/^https?:/.test(href)?' target="_blank" rel="noopener"':''):'aria-disabled="true"')+'>'+IC[k]+label+'</a>'}
+      h+='<article class="sub t'+(s.tone||1)+'" id="'+esc(s.id)+'"><div class="hd"><div class="mono">'+esc((s.mono||s.name.replace(/^ال/,'')).charAt(0))+'</div><div><h2>'+esc(s.name)+(s.isNew?'<span class="new">جديد</span>':'')+(s.status==='done'?'<span class="stt" title="تم">✅</span>':s.status==='wait'?'<span class="stt" title="قريبًا">⏳</span>':'')+'</h2><div class="meta">'+esc(s.year||'')+(s.added?' · أُضيفت '+esc(fmt(s.added)):'')+'</div></div></div>'
+        +'<p class="desc">'+esc(s.desc||'')+'</p><div class="acts">'
+        +a('d',L.digital,'ملخص رقمي')+(L.printBW?'<a class="act" href="#" data-pr="'+esc(s.id)+'">'+IC.p+'للطباعة</a>':a('p',L.print,'للطباعة'))+a('e',L.exam,'الاختبار',true)+'</div>';
+      if(L.extra&&L.extra.length)h+='<div class="extra">'+L.extra.map(function(x){return'<a href="'+esc(enc(x[1]))+'"'+(/^https?:/.test(x[1])?' target="_blank" rel="noopener"':'')+'>'+esc(x[0])+'</a>'}).join('')+'</div>';
+      h+='</article>';
+    });
+    $('grid').innerHTML=h||(S.length?'<p class="empty">ما فيه مادة بهذا الاسم.</p>':'<p class="empty">ملخصات واختبارات النهائي تنضاف هنا أول بأول 📚</p>');
+  }
+  $('q').addEventListener('input',render);
+  $('grid').addEventListener('click',function(e){var b=e.target.closest('[data-pr]');if(!b)return;e.preventDefault();
+    var s=(window.DIPLOMA.subjects||[]).filter(function(x){return x.id===b.dataset.pr})[0];if(!s)return;
+    $('prT').textContent='نسخة الطباعة: '+s.name;$('prC').href=enc(s.links.print);$('prB').href=enc(s.links.printBW);$('prM').hidden=false});
+  $('prM').addEventListener('click',function(e){if(e.target===this||e.target.closest('[data-x]'))this.hidden=true});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')$('prM').hidden=true});
+
+  function shareUrl(){return (window.DIPLOMA&&window.DIPLOMA.shareUrl)||location.href.split('#')[0].split('?')[0]}
+  $('share').onclick=function(){var url=shareUrl(),t='منصة مذاكرة الدبلوم 📚 كل المواد (ملخصات واختبارات) في رابط واحد، ويتحدث أول بأول:\n'+url;
+    if(navigator.share){navigator.share({title:document.title,text:t}).catch(function(){})}else{window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener')}};
+  $('copy').onclick=function(){var url=shareUrl();(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){toast('انسخ الرابط ✓')},function(){prompt('انسخي الرابط:',url)})};
+
+  var sc=document.createElement('script');sc.src='subjects.js?v='+Date.now();sc.onload=render;sc.onerror=render;document.head.appendChild(sc);
+})();
+</script>
+</body>
+</html>
