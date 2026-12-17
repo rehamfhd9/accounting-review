@@ -1148,7 +1148,7 @@ window.SUBJECT = {
     {
      "t": "passage",
      "p": "ص42",
-     "text": "ت وق ف/ت ع ط ل Every organization faces risks, such as system failure, late delivery, financial errors, or safety problems. Risk management identifies, analyzes, evaluates, treats, and monitors risks. Likelihood means the chance of an event; impact means its possible effect. A risk register records the risk, cause, impact, level, control, and owner. Mitigation reduces risk, and a contingency plan prepares for an emergency. In practice, employees should follow approved policies and procedures, keep accurate records, communicate clearly, and ask for guidance when they are uncertain. Managers and auditors should review information fairly, protect confidential documents, and record important decisions. These actions help the organization achieve its objectives and improve its work."
+     "text": "Every organization faces risks, such as system failure, late delivery, financial errors, or safety problems. Risk management identifies, analyzes, evaluates, treats, and monitors risks. Likelihood means the chance of an event; impact means its possible effect. A risk register records the risk, cause, impact, level, control, and owner. Mitigation reduces risk, and a contingency plan prepares for an emergency. In practice, employees should follow approved policies and procedures, keep accurate records, communicate clearly, and ask for guidance when they are uncertain. Managers and auditors should review information fairly, protect confidential documents, and record important decisions. These actions help the organization achieve its objectives and improve its work."
     }
    ]
   }

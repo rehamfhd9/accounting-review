@@ -121,21 +121,60 @@ footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);color:v
 .psg p{margin:8px 0 2px;line-height:1.7;text-align:left;font-family:var(--f)}
 .qx{display:block;text-align:start;unicode-bidi:plaintext}
 .opt[dir=auto]{text-align:start}
+/* ألوان المواد (هادئة) */
+[data-s="gov"]{--b1:#8E3A52;--b:#7A2E45;--b2:#52192E;--s:#7A2E45;--st:#F6EBEE}
+[data-theme="dark"][data-s="gov"],[data-theme="dark"] [data-s="gov"]{--s:#E3A5B5;--st:#34232A}
+[data-s="ethics"]{--b1:#5A6E8C;--b:#47597A;--b2:#2E3B55;--s:#45577A;--st:#EDF0F5}
+[data-theme="dark"][data-s="ethics"],[data-theme="dark"] [data-s="ethics"]{--s:#AFBEDA;--st:#232932}
+[data-s="english"]{--b1:#AC6D57;--b:#955845;--b2:#65392B;--s:#8C5240;--st:#F7EDE7}
+[data-theme="dark"][data-s="english"],[data-theme="dark"] [data-s="english"]{--s:#E2B3A0;--st:#33261F}
+[data-s="legal"]{--b1:#A48352;--b:#8A6B3F;--b2:#5C4626;--s:#7A5D32;--st:#F5EFE3}
+[data-theme="dark"][data-s="legal"],[data-theme="dark"] [data-s="legal"]{--s:#D9C08F;--st:#302A1F}
+[data-s="risk"]{--b1:#5E8A82;--b:#4A7169;--b2:#2F4B46;--s:#436A62;--st:#E9F1EF}
+[data-theme="dark"][data-s="risk"],[data-theme="dark"] [data-s="risk"]{--s:#A7CFC6;--st:#1F2C29}
+[data-s="acc"]{--b1:#7E6A93;--b:#68577D;--b2:#433753;--s:#65547A;--st:#F0ECF4}
+[data-theme="dark"][data-s="acc"],[data-theme="dark"] [data-s="acc"]{--s:#C7B8DC;--st:#2A2532}
+[data-s="assurance"]{--b1:#758A5C;--b:#5E7148;--b2:#3C4A2D;--s:#586B43;--st:#EEF2E8}
+[data-theme="dark"][data-s="assurance"],[data-theme="dark"] [data-s="assurance"]{--s:#BCCFA3;--st:#262C1F}
+:root[data-s]:not(.bw){--t1:var(--s);--t1-t:var(--st);--t2:var(--s);--t2-t:var(--st);--t3:var(--s);--t3-t:var(--st);--t4:var(--s);--t4-t:var(--st)}
+.cover{background:radial-gradient(80% 120% at 0% 0%,rgba(233,216,184,.16),transparent 55%),linear-gradient(150deg,var(--b1,#8E2549),var(--b,#7F1D3F) 50%,var(--b2,#5E1430));box-shadow:0 18px 40px -24px var(--b2,#5E1430);padding-bottom:40px}
+.cover::after{content:"";position:absolute;left:22px;right:22px;bottom:16px;height:10px;opacity:.6;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10'%3E%3Cpath d='M0 9L4 2L8 9Z' fill='%23E9D8B8' opacity='1'/%3E%3Cpath d='M12 2L15 5.5L12 9L9 5.5Z' fill='%23E9D8B8' opacity='0.60'/%3E%3Cpath d='M16 9L20 2L24 9Z' fill='%23E9D8B8' opacity='1'/%3E%3C/svg%3E") center/24px 10px repeat-x;pointer-events:none}
+html.bw .cover{padding-bottom:24px}html.bw .cover::after{display:none}
+
+/* ===== زجاجي ===== */
+@media screen{
+:root:not(.bw){--surface:rgba(255,255,255,.62);--glb:rgba(255,255,255,.85);--barbg:rgba(251,248,242,.66);--glsh:0 1px 0 rgba(255,255,255,.7) inset,0 12px 32px -18px rgba(60,30,40,.28);--soft:rgba(245,239,231,.7)}
+:root[data-theme="dark"]:not(.bw){--surface:rgba(48,36,41,.52);--glb:rgba(255,255,255,.09);--barbg:rgba(26,20,23,.62);--glsh:0 1px 0 rgba(255,255,255,.06) inset,0 14px 34px -18px rgba(0,0,0,.6);--soft:rgba(58,45,50,.55)}
+:root:not(.bw) body{background:var(--bg)}
+:root:not(.bw) body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;filter:blur(30px);background:radial-gradient(40% 32% at 90% 4%,color-mix(in srgb,var(--b,#7A2E45) 26%,transparent),transparent 70%),radial-gradient(36% 30% at 4% 40%,color-mix(in srgb,var(--b1,#8E3A52) 18%,transparent),transparent 70%),radial-gradient(40% 30% at 90% 85%,rgba(184,149,90,.16),transparent 70%)}
+:root[data-theme="dark"]:not(.bw) body::before{opacity:.85}
+}
+@media screen{
+:root:not(.bw) .box{backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-color:var(--glb);box-shadow:var(--glsh)}
+:root:not(.bw) .q,:root:not(.bw) .rv{backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:var(--glsh)}
+:root:not(.bw) .tabs{background:var(--barbg);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);margin-inline:-14px;padding-inline:14px;border-radius:0 0 18px 18px}
+:root:not(.bw) .dock{background:var(--barbg)!important;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-top:1px solid var(--glb)}
+:root:not(.bw) .bar a,:root:not(.bw) .bar button,:root:not(.bw) .btn.ghost{backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-color:var(--glb);box-shadow:0 1px 0 rgba(255,255,255,.5) inset}
+:root:not(.bw) .chip,:root:not(.bw) .tab,:root:not(.bw) .opt{backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
+:root:not(.bw) .btn:not(.ghost){background:linear-gradient(150deg,var(--b1,var(--t1)),var(--b2,var(--t1)));color:#F8F1E4;box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 10px 22px -12px var(--b2,#000)}
+:root:not(.bw) .chip[aria-pressed="true"]{background:linear-gradient(150deg,var(--b1,var(--t1)),var(--b2,var(--t1)));color:#F8F1E4}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
   <nav class="bar"><a href="index.html">→ كل المواد</a><div class="grp"><button id="theme">داكن</button><a id="sum" href="#">الملخص</a></div></nav>
   <header class="cover"><small id="eyb">اختبار تفاعلي</small><h1 id="ttl">اختبار</h1><p>إعداد: رهام فهد الداود</p></header>
-  <main id="app" aria-live="polite"></main>
+  <main id="app" aria-live="polite"><div class="box" style="margin-top:14px;text-align:center;color:var(--muted)">جاري تحميل الاختبار…</div></main>
   <footer>إعداد: رهام فهد الداود · <span id="src"></span></footer>
 </div>
 <div class="dock" id="dock" hidden><div class="in"><span class="st" id="dst"></span><button class="btn" id="fin">إنهاء وتصحيح</button></div></div>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
-  var qs=new URLSearchParams(location.search),sid=(qs.get('s')||'').replace(/[^a-z0-9_-]/gi,'');
+  var qs=new URLSearchParams(location.search),sid=(qs.get('s')||'').replace(/[^a-z0-9_-]/gi,'');if(sid){document.documentElement.setAttribute('data-s',sid);var _tc=document.querySelector('meta[name=theme-color]');if(!_tc){_tc=document.createElement('meta');_tc.name='theme-color';document.head.appendChild(_tc)}setTimeout(function(){var v=getComputedStyle(document.documentElement).getPropertyValue('--b').trim();if(v)_tc.content=v},0)}
   var th=null;try{th=localStorage.getItem('diploma-theme')}catch(e){}
+  if(!th&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)th='dark';
   function setTh(t){document.documentElement.setAttribute('data-theme',t||'light');$('theme').textContent=t==='dark'?'فاتح':'داكن';try{localStorage.setItem('diploma-theme',t)}catch(e){}}
   setTh(th||'light');$('theme').onclick=function(){setTh(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')};
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -146,7 +185,7 @@ footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);color:v
   var app=$('app'),D,BANK,S,KEY,HKEY,SHORTN=8;
   var PARTS0=[
     {k:'d',name:'تعريف المفاهيم',short:'التعريفات'},
-    {k:'e',name:'مقالي (اختاري النقاط)',short:'المقالي'},
+    {k:'e',name:'مقالي (اختيار النقاط)',short:'المقالي'},
     {k:'m',name:'اختيار من متعدد',short:'الاختيار'},
     {k:'t',name:'صح وخطأ',short:'صح وخطأ'}
   ];
@@ -174,7 +213,7 @@ footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);color:v
         opts=opts.concat(pick(pool2,q.items.length>5?3:2))}
       return{i:i,o:shuf(opts)}
     }
-    if(ty(k)==='m')return{i:i,o:shuf([0,1,2,3])};
+    if(ty(k)==='m')return{i:i,o:shuf(BANK[k][i].o.map(function(_,j){return j}))};
     return{i:i};
   }
   function makePaper(cfg,only){
@@ -186,7 +225,7 @@ footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);color:v
     });
     return P;
   }
-  function valid(k,it){var q=BANK[k]&&BANK[k][it.i];if(!q)return false;var T=ty(k);if(T==='e'&&(!it.o||it.o.some(function(o){return!o||typeof o.t!=='string'})))return false;if(T==='m'&&(!it.o||it.o.length!==4))return false;if(T==='d'&&(!it.o||it.o.some(function(j){return!BANK[k][j]})))return false;return true}
+  function valid(k,it){var q=BANK[k]&&BANK[k][it.i];if(!q)return false;var T=ty(k);if(T==='e'&&(!it.o||it.o.some(function(o){return!o||typeof o.t!=='string'})))return false;if(T==='m'&&(!it.o||it.o.length!==q.o.length))return false;if(T==='d'&&(!it.o||it.o.some(function(j){return!BANK[k][j]})))return false;return true}
   function clean(){if(!S.paper)return;PARTS.forEach(function(p){if(S.paper[p.k])S.paper[p.k]=S.paper[p.k].filter(function(it){return valid(p.k,it)})})}
   function hashBank(){var t=JSON.stringify(BANK),h=5381;for(var i=0;i<t.length;i++){h=((h<<5)+h+t.charCodeAt(i))|0}return(h>>>0).toString(36)+':'+t.length}
   function active(){return PARTS.filter(function(p){return S.paper&&S.paper[p.k]&&S.paper[p.k].length})}
@@ -205,7 +244,7 @@ footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);color:v
     var c=S.cfg,cn=counts(c),tot=0;PARTS.forEach(function(p){tot+=cn[p.k]});
     var h='<div class="stack">';
     if(D.plan){h+='<div class="box"><p class="lbl">تقسيم الاختبار المعتمد</p><table class="plan"><tbody>'+D.plan.map(function(r){return'<tr><td><b>'+esc(r[0])+'</b><br><small style="color:var(--muted)">'+esc(r[2])+'</small></td><td>'+esc(r[1])+'</td></tr>'}).join('')+'</tbody></table></div>'}
-    if(D.chs){h+='<div class="box"><p class="lbl">اختاري '+(D.chLabel?'الوحدات':'الأبواب')+'</p><div class="chips">'+Object.keys(D.chs).map(function(k){return'<button class="chip" data-a="ch" data-v="'+k+'" aria-pressed="'+!!(c.ch&&c.ch[k])+'">'+CHL()+' '+D.chs[k]+(D.chT?' <small>'+esc(D.chT[k])+'</small>':'')+'</button>'}).join('')+'</div></div>'}
+    if(D.chs){h+='<div class="box"><p class="lbl">اختيار '+({'الفصل':'الفصول','الجزء':'الأجزاء','الوحدة':'الوحدات'}[D.chLabel]||(D.chLabel?'الوحدات':'الأبواب'))+'</p><div class="chips">'+Object.keys(D.chs).map(function(k){return'<button class="chip" data-a="ch" data-v="'+k+'" aria-pressed="'+!!(c.ch&&c.ch[k])+'">'+CHL()+' '+D.chs[k]+(D.chT?' <small>'+esc(D.chT[k])+'</small>':'')+'</button>'}).join('')+'</div></div>'}
     var hasTag=(BANK.e||[]).some(function(q){return q.tag});
     h+='<div class="box">'+(D.plan?'<p class="lbl">نوع الاختبار</p><div class="preset">'
       +'<button class="pre" data-a="preset" data-v="plan" aria-pressed="'+(c.preset==='plan')+'"><b>حسب تقسيم الدكتور</b><span>صح وخطأ + اختياري + المقالي المعتمد</span></button>'
@@ -220,10 +259,10 @@ footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);color:v
     h+='<div class="box"><table class="plan"><tbody>';
     PARTS.forEach(function(p){if(cn[p.k])h+='<tr><td>'+p.name+'</td><td>'+cn[p.k]+'</td></tr>'});
     h+='<tr><td><b>المجموع</b></td><td>'+tot+' سؤال</td></tr></tbody></table>'
-      +'<div class="row" style="margin-top:12px"><button class="btn" data-a="go"'+(tot?'':' disabled')+'>ابدئي الاختبار</button>'
+      +'<div class="row" style="margin-top:12px"><button class="btn" data-a="go"'+(tot?'':' disabled')+'>ابدأ الاختبار</button>'
       +(S.paper&&S.phase==='paused'?'<button class="btn ghost" data-a="resume">إكمال المحاولة السابقة</button>':'')
       +'</div><p class="hint">الأسئلة والخيارات تتلخبط كل محاولة، وإجاباتك تنحفظ تلقائيًا. التصحيح يظهر بعد الإنهاء.</p></div>';
-    var hist=ld(HKEY)||[];
+    var hist=ld(HKEY);if(!Array.isArray(hist))hist=[];
     if(hist.length){h+='<div class="box"><p class="lbl">محاولاتك السابقة</p><ul class="hist">'+hist.slice(-6).reverse().map(function(x){return'<li><span>'+esc(new Date(x.t).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'short'}))+' · '+x.n+' سؤال</span><b>'+x.p+'%</b></li>'}).join('')+'</ul></div>'}
     h+='</div>';app.innerHTML=h;
   }
@@ -234,20 +273,20 @@ footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);color:v
     var h='<article class="q'+(isAns(k,i)?' done':'')+'" data-k="'+k+'" data-i="'+i+'"><div class="qh"><span class="no">'+n+'</span><p class="qt">';
     var T=ty(k),P=partOf(k)||{};
     if(T==='d'){
-      h+=esc(P.verb||'عرّفي')+': «<bdi dir="auto">'+esc(dT(q))+'</bdi>»<span class="qm">'+esc(meta(q,k))+'</span></p></div><div class="opts">';
+      h+=esc(P.verb||'عرّف')+': «<bdi dir="auto">'+esc(dT(q))+'</bdi>»<span class="qm">'+esc(meta(q,k))+'</span></p></div><div class="opts">';
       it.o.forEach(function(j){h+='<button class="opt" dir="auto" data-a="pick" data-v="'+j+'" aria-pressed="'+(a===j)+'">'+esc(dD(BANK[k][j]))+'</button>'});
       h+='</div>';
     }else if(T==='e'){
       var sel=a||[],nd=need(q);
       h+=esc(q.q)+' <span class="need">'+pts(nd)+'</span><span class="qm">'+esc(meta(q,'e'))+'</span></p></div><div class="opts">';
       it.o.forEach(function(o,j){var on=sel.indexOf(j)>=0;h+='<button class="opt sq" data-a="pt" data-v="'+j+'" aria-pressed="'+on+'"'+(!on&&sel.length>=nd?' disabled':'')+'>'+esc(o.t)+'</button>'});
-      h+='</div><p class="cnt">اخترتِ '+sel.length+' من '+nd+'</p>';
+      h+='</div><p class="cnt">اخترت '+sel.length+' من '+nd+'</p>';
     }else if(T==='m'){
       h+='<span dir="auto" class="qx">'+esc(q.q)+'</span><span class="qm">'+esc(meta(q,k))+'</span></p></div><div class="opts">';
       it.o.forEach(function(j){h+='<button class="opt" dir="auto" data-a="pick" data-v="'+j+'" aria-pressed="'+(a===j)+'">'+esc(q.o[j])+'</button>'});
       h+='</div>';
     }else{
-      h+='<span dir="auto" class="qx">'+esc(q.q)+'</span><span class="qm">'+esc(meta(q,k))+'</span></p></div>'+(q.ps&&D.passages&&D.passages[q.ps]?'<details class="psg"><summary>اقرئي القطعة ('+CHL()+' '+esc(D.chs?D.chs[q.ch]:q.ps)+')</summary><p dir="ltr">'+esc(D.passages[q.ps])+'</p></details>':'')+'<div class="tf2">'
+      h+='<span dir="auto" class="qx">'+esc(q.q)+'</span><span class="qm">'+esc(meta(q,k))+'</span></p></div>'+(q.ps&&D.passages&&D.passages[q.ps]?'<details class="psg"><summary>اقرأ القطعة ('+CHL()+' '+esc(D.chs?D.chs[q.ch]:q.ps)+')</summary><p dir="ltr">'+esc(D.passages[q.ps])+'</p></details>':'')+'<div class="tf2">'
         +'<button class="opt" data-a="tf" data-v="1" aria-pressed="'+(a===true)+'">صح ✓</button>'
         +'<button class="opt" data-a="tf" data-v="0" aria-pressed="'+(a===false)+'">خطأ ✗</button></div>';
     }
@@ -260,12 +299,13 @@ footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);color:v
     var st=stats(),h='<div class="tabs">';
     A.forEach(function(p){var d=0;S.paper[p.k].forEach(function(it){if(isAns(p.k,it.i))d++});h+='<button class="tab sec-'+p.k+(p.k===S.cur?' on':'')+'" data-a="tab" data-v="'+p.k+'">'+p.short+' <small>'+d+'/'+S.paper[p.k].length+'</small></button>'});
     h+='</div><div class="prog"><i style="width:'+(st.tot?st.done/st.tot*100:0)+'%"></i></div>';
-    if(S.warn){h+='<div class="warn"><b>باقي '+(st.tot-st.done)+' سؤال ما انحل.</b> تقدرين ترجعين تكملين، أو تنهين على كذا.<div class="row" style="margin-top:8px"><button class="btn ghost" data-a="gofirst">وديني لأول سؤال ناقص</button><button class="btn" data-a="force">إنهاء على كذا</button></div></div>'}
+    if(S.warn){h+='<div class="warn"><b>باقي '+(st.tot-st.done)+' سؤال ما انحل.</b> ممكن الرجوع والإكمال، أو الإنهاء على كذا.<div class="row" style="margin-top:8px"><button class="btn ghost" data-a="gofirst">وديني لأول سؤال ناقص</button><button class="btn" data-a="force">إنهاء على كذا</button></div></div>'}
     h+='<section class="sec-'+S.cur+'">';
     S.paper[S.cur].forEach(function(it,n){h+=qHTML(S.cur,it,n+1)});
     var idx=A.map(function(p){return p.k}).indexOf(S.cur);
     h+='<div class="navq">'+(idx>0?'<button class="btn ghost" data-a="tab" data-v="'+A[idx-1].k+'">→ '+A[idx-1].short+'</button>':'<span></span>')+(idx<A.length-1?'<button class="btn ghost" data-a="tab" data-v="'+A[idx+1].k+'">'+A[idx+1].short+' ←</button>':'')+'</div></section>';
-    app.innerHTML=h;$('dock').hidden=false;$('dst').textContent='انحل '+st.done+' من '+st.tot;
+    var ae=document.activeElement,fk=null;if(ae&&app.contains(ae)){var qq=ae.closest('[data-k]');fk={a:ae.getAttribute('data-a'),v:ae.getAttribute('data-v'),k:qq&&qq.getAttribute('data-k')}}
+    app.innerHTML=h;if(fk){var sel='[data-a="'+fk.a+'"]'+(fk.v!=null?'[data-v="'+fk.v+'"]':'');var root=fk.k?app.querySelector('[data-k="'+fk.k+'"]'):app;var el=root&&root.querySelector(sel);if(el)el.focus({preventScroll:true})}$('dock').hidden=false;$('dst').textContent='انحل '+st.done+' من '+st.tot;
   }
 
   /* ===== النتيجة ===== */
@@ -273,7 +313,7 @@ footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);color:v
     var A=active(),tot=0,sum=0,per={};
     A.forEach(function(p){var s=0;S.paper[p.k].forEach(function(it){s+=score(p.k,it)});per[p.k]=s/S.paper[p.k].length;sum+=s;tot+=S.paper[p.k].length});
     var pc=Math.round(sum/tot*100);S.phase='done';S.result={p:pc,per:per};S.warn=false;S.filter='all';
-    var hist=ld(HKEY)||[];hist.push({t:Date.now(),p:pc,n:tot});sv(HKEY,hist.slice(-30));save();renderResult();scrollTo(0,0);
+    var hist=ld(HKEY);if(!Array.isArray(hist))hist=[];hist.push({t:Date.now(),p:pc,n:tot});sv(HKEY,hist.slice(-30));save();renderResult();scrollTo(0,0);
   }
   function rvHTML(k,it){
     if(!valid(k,it))return'';
@@ -281,13 +321,13 @@ footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);color:v
     if(S.filter==='wrong'&&sc>=1)return'';
     var h='<div class="rv '+cls+'"><span class="tag '+cls+'">'+tg+'</span> <small style="color:var(--muted)">'+esc(partOf(k).short)+' · '+esc(meta(q,k))+'</small>';
     var T=ty(k),OF=(partOf(k)||{}).of||'تعريف';
-    if(T==='d'){h+='<p><b>«<bdi dir="auto">'+esc(dT(q))+'</bdi>»</b></p>'+(a!==undefined&&a!==i?'<p class="y">إجابتك: <bdi dir="auto">'+esc(dD(BANK[k][a]))+'</bdi> <small>(هذا '+OF+' «<bdi dir="auto">'+esc(dT(BANK[k][a]))+'</bdi>»)</small></p>':a===undefined?'<p class="y">ما جاوبتي</p>':'')+'<p class="r" dir="auto">'+esc(dD(q))+'</p>'}
-    else if(T==='m'){h+='<p dir="auto"><b>'+esc(q.q)+'</b></p>'+(a!==q.a?'<p class="y">إجابتك: <bdi dir="auto">'+(a===undefined?'ما جاوبتي':esc(q.o[a]))+'</bdi></p>':'')+'<p class="r">الصحيح: <bdi dir="auto">'+esc(q.o[q.a])+'</bdi></p>'}
-    else if(T==='t'){h+='<p dir="auto"><b>'+esc(q.q)+'</b></p><p class="'+(a===q.a?'r':'y')+'">إجابتك: '+(a===undefined?'ما جاوبتي':a?'صح':'خطأ')+' · الصحيح: <b>'+(q.a?'صح':'خطأ')+'</b></p>'+(q.fix?'<p class="fx">التصحيح: '+esc(q.fix)+'</p>':'')}
+    if(T==='d'){h+='<p><b>«<bdi dir="auto">'+esc(dT(q))+'</bdi>»</b></p>'+(a!==undefined&&a!==i?'<p class="y">إجابتك: <bdi dir="auto">'+esc(dD(BANK[k][a]))+'</bdi> <small>(هذا '+OF+' «<bdi dir="auto">'+esc(dT(BANK[k][a]))+'</bdi>»)</small></p>':a===undefined?'<p class="y">بدون إجابة</p>':'')+'<p class="r" dir="auto">'+esc(dD(q))+'</p>'}
+    else if(T==='m'){h+='<p dir="auto"><b>'+esc(q.q)+'</b></p>'+(a!==q.a?'<p class="y">إجابتك: <bdi dir="auto">'+(a===undefined?'بدون إجابة':esc(q.o[a]))+'</bdi></p>':'')+'<p class="r">الصحيح: <bdi dir="auto">'+esc(q.o[q.a])+'</bdi></p>'}
+    else if(T==='t'){h+='<p dir="auto"><b>'+esc(q.q)+'</b></p><p class="'+(a===q.a?'r':'y')+'">إجابتك: '+(a===undefined?'بدون إجابة':a?'صح':'خطأ')+' · الصحيح: <b>'+(q.a?'صح':'خطأ')+'</b></p>'+(q.fix?'<p class="fx">التصحيح: '+esc(q.fix)+'</p>':'')}
     else{
       var sel=a||[];h+='<p><b>'+esc(q.q)+'</b> <small>('+Math.round(sc*need(q))+' من '+need(q)+')</small></p><ul>';
       q.items.forEach(function(t){var j=-1;it.o.forEach(function(o,x){if(o.t===t)j=x});var got=sel.indexOf(j)>=0;h+='<li class="'+(got?'ok':'miss')+'">'+(got?'✓ ':'✗ فاتتك: ')+esc(t)+'</li>'});
-      sel.forEach(function(x){var o=it.o[x];if(o.s!==-1)h+='<li class="intr">⚠ دخيلة اخترتيها: '+esc(o.t)+' <small>('+(o.s===-2?'نقطة دخيلة من موضوع آخر':'من سؤال: '+esc(BANK.e[o.s].q))+')</small></li>'});
+      sel.forEach(function(x){var o=it.o[x];if(o.s!==-1)h+='<li class="intr">⚠ نقطة دخيلة تم اختيارها: '+esc(o.t)+' <small>('+(o.s===-2?'ليست من إجابة هذا السؤال':'من سؤال: '+esc(BANK.e[o.s].q))+')</small></li>'});
       h+='</ul>';
     }
     return h+'</div>';
@@ -330,14 +370,14 @@ footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);color:v
 
   function init(){
     D=window.SUBJECT;
-    if(!D||!D.mcq){app.innerHTML='<div class="box" style="margin-top:14px">ما لقيت اختبار هذي المادة. ارجعي <a href="index.html">لكل المواد</a>.</div>';return}
+    if(!D||!D.mcq){$('sum').hidden=true;$('dock').hidden=true;app.innerHTML='<div class="box" style="margin-top:14px">ما لقيت اختبار هذي المادة. الرجوع <a href="index.html">لكل المواد</a>.</div>';return}
     document.title='اختبار '+D.name+' — إعداد: رهام فهد الداود';
     $('ttl').textContent='اختبار '+D.name;$('eyb').textContent='اختبار تفاعلي · '+(D.year||'');if(D.summary)$('sum').href='summary.html?s='+sid;else $('sum').hidden=true;
     $('src').textContent='م = '+(D.sources.m||'')+(D.sources.b?' · ب = '+D.sources.b:'');
     if(D.parts){PARTS=D.parts;BANK={};PARTS.forEach(function(p){BANK[p.k]=D[p.src]||[]});BANK.e=BANK.e||[]}else BANK={d:D.defs||[],e:D.essays||[],m:D.mcq||[],t:D.tf||[]};
     KEY='exam-'+sid+'-v3';HKEY='exam-hist-'+sid;
     S=ld(KEY);var bh=hashBank(),changed=false;
-    if(!S||S.v!==2){S=fresh()}else if(S.bh&&S.bh!==bh){changed=!!S.paper;S=fresh()}
+    if(!S||typeof S!=='object'||S.v!==2||!S.cfg||typeof S.cfg!=='object'||(S.ans&&typeof S.ans!=='object')||(S.paper&&typeof S.paper!=='object')){S=fresh()}else if(S.bh&&S.bh!==bh){changed=!!S.paper;S=fresh()}
     S.bh=bh;clean();save();
     if(S.phase==='done'&&S.paper&&S.result&&active().length)renderResult();else if(S.phase==='paused'&&S.paper&&active().length)renderPaper();else{S.phase='start';renderStart()}
     if(changed)app.insertAdjacentHTML('afterbegin','<div class="note2">انحدّثت الأسئلة، فبدأنا محاولة جديدة.</div>');

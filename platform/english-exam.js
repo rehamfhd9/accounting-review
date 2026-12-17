@@ -11,17 +11,17 @@
  "5": "أساسيات إدارة المخاطر"
 };
   S.parts = [
-    {k: "r", src: "tr", type: "d", name: "ترجمة المصطلحات (إنجليزي ← عربي)", short: "الترجمة", verb: "ترجمي", of: "ترجمة"},
+    {k: "r", src: "tr", type: "d", name: "ترجمة المصطلحات (إنجليزي ← عربي)", short: "الترجمة", verb: "ترجم", of: "ترجمة"},
     {k: "t", src: "tf", type: "t", name: "صح وخطأ (القطعة والعبارات)", short: "صح وخطأ"},
     {k: "m", src: "mcq", type: "m", name: "اختيار الكلمة الصحيحة", short: "الاختيار"},
-    {k: "x", src: "mt", type: "d", name: "التوصيل (المصطلح بتعريفه)", short: "التوصيل", verb: "صلي المصطلح بتعريفه", of: "تعريف"}
+    {k: "x", src: "mt", type: "d", name: "التوصيل (المصطلح بتعريفه)", short: "التوصيل", verb: "صل المصطلح بتعريفه", of: "تعريف"}
   ];
   S.passages = {
  "1": "Every organization needs good governance. Governance helps an organization work in an organized, responsible, and honest way. It explains who makes decisions and who is responsible for different tasks. Internal audit examines work, controls, documents, and risks. Its purpose is not only to find mistakes; it also helps the organization improve. Good governance includes responsibility, accountability, transparency, and compliance. In practice, employees should follow approved policies and procedures, keep accurate records, communicate clearly, and ask for guidance when they are uncertain. Managers and auditors should review information fairly, protect confidential documents, and record important decisions. These actions help the organization achieve its objectives and improve its work.",
  "2": "A clear organizational structure shows departments, positions, reporting lines, and responsibilities. The board provides direction, senior management manages daily activities, and managers plan and control departmental work. Employees should understand their roles, communicate with supervisors, and cooperate with other departments. Delegation gives a task or authority to another person, while the manager remains responsible for checking the work. In practice, employees should follow approved policies and procedures, keep accurate records, communicate clearly, and ask for guidance when they are uncertain. Managers and auditors should review information fairly, protect confidential documents, and record important decisions. These actions help the organization achieve its objectives and improve its work.",
  "3": "Organizations use policies and procedures to guide work. A policy explains an important rule or position, while a procedure explains the steps employees must follow. Regulations may come from government authorities. Documents need approval before implementation and should be reviewed and updated. Each document should show a version number and effective date. Exceptions should be authorized and recorded. In practice, employees should follow approved policies and procedures, keep accurate records, communicate clearly, and ask for guidance when they are uncertain. Managers and auditors should review information fairly, protect confidential documents, and record important decisions. These actions help the organization achieve its objectives and improve its work.",
  "4": "Internal controls protect money, equipment, information, buildings, and working time. Preventive controls try to stop problems; detective controls find problems after they occur; corrective controls solve problems. Reconciliation compares two sets of information. Separation of duties divides a task between people and reduces the possibility of fraud or error. Controls must be monitored regularly. In practice, employees should follow approved policies and procedures, keep accurate records, communicate clearly, and ask for guidance when they are uncertain. Managers and auditors should review information fairly, protect confidential documents, and record important decisions. These actions help the organization achieve its objectives and improve its work.",
- "5": "ت وق ف/ت ع ط ل Every organization faces risks, such as system failure, late delivery, financial errors, or safety problems. Risk management identifies, analyzes, evaluates, treats, and monitors risks. Likelihood means the chance of an event; impact means its possible effect. A risk register records the risk, cause, impact, level, control, and owner. Mitigation reduces risk, and a contingency plan prepares for an emergency. In practice, employees should follow approved policies and procedures, keep accurate records, communicate clearly, and ask for guidance when they are uncertain. Managers and auditors should review information fairly, protect confidential documents, and record important decisions. These actions help the organization achieve its objectives and improve its work."
+ "5": "Every organization faces risks, such as system failure, late delivery, financial errors, or safety problems. Risk management identifies, analyzes, evaluates, treats, and monitors risks. Likelihood means the chance of an event; impact means its possible effect. A risk register records the risk, cause, impact, level, control, and owner. Mitigation reduces risk, and a contingency plan prepares for an emergency. In practice, employees should follow approved policies and procedures, keep accurate records, communicate clearly, and ask for guidance when they are uncertain. Managers and auditors should review information fairly, protect confidential documents, and record important decisions. These actions help the organization achieve its objectives and improve its work."
 };
   S.tr = [
  {
@@ -1089,7 +1089,8 @@
   "p": 6,
   "q": "Governance helps an organization work in a disorganized and irresponsible way.",
   "a": false,
-  "ps": "1"
+  "ps": "1",
+  "fix": "Governance helps an organization work in an organized, responsible, and honest way."
  },
  {
   "ch": 1,
@@ -1103,7 +1104,8 @@
   "p": 6,
   "q": "The only purpose of an internal audit is to find mistakes in an organization.",
   "a": false,
-  "ps": "1"
+  "ps": "1",
+  "fix": "Its purpose is not only to find mistakes; it also helps the organization improve."
  },
  {
   "ch": 1,
@@ -1124,14 +1126,16 @@
   "p": 12,
   "q": "The reading passage states that the only purpose of an internal audit is to find mistakes.",
   "a": false,
-  "ps": "1"
+  "ps": "1",
+  "fix": "Its purpose is not only to find mistakes; it also helps the organization improve."
  },
  {
   "ch": 1,
   "p": 12,
   "q": "According to the passage, employees should avoid asking for guidance when they are uncertain.",
   "a": false,
-  "ps": "1"
+  "ps": "1",
+  "fix": "In practice, employees should follow approved policies and procedures, keep accurate records, communicate clearly, and ask for guidance when they are uncertain."
  },
  {
   "ch": 1,
@@ -1145,7 +1149,8 @@
   "p": 12,
   "q": "Internal audit only examines financial records and ignores risks or controls.",
   "a": false,
-  "ps": "1"
+  "ps": "1",
+  "fix": "Internal audit examines work, controls, documents, and risks."
  },
  {
   "ch": 1,
@@ -1159,19 +1164,22 @@
   "p": 12,
   "q": "Good governance helps an organization work in a disorganized and irresponsible way.",
   "a": false,
-  "ps": "1"
+  "ps": "1",
+  "fix": "Governance helps an organization work in an organized, responsible, and honest way."
  },
  {
   "ch": 1,
   "p": 9,
   "q": "Governance is only necessary for large, publicly traded companies and has no role in smaller organizations.",
-  "a": false
+  "a": false,
+  "fix": "Every organization needs good governance."
  },
  {
   "ch": 1,
   "p": 9,
   "q": "The primary purpose of an internal audit is to find errors and punish employees.",
-  "a": false
+  "a": false,
+  "fix": "Its purpose is not only to find mistakes; it also helps the organization improve."
  },
  {
   "ch": 1,
@@ -1189,19 +1197,22 @@
   "ch": 1,
   "p": 9,
   "q": "A policy is a step-by-step description of how to complete a specific daily task.",
-  "a": false
+  "a": false,
+  "fix": "Policy: A formal, high-level statement of principles, rules, and direction established by leadership."
  },
  {
   "ch": 1,
   "p": 9,
   "q": "Management is responsible for establishing the overall direction, while the Board of directors manages daily operations.",
-  "a": false
+  "a": false,
+  "fix": "The board provides direction, senior management manages daily activities, and managers plan and control departmental work."
  },
  {
   "ch": 1,
   "p": 9,
   "q": "Responsibility and accountability are identical concepts and can be used interchangeably in governance.",
-  "a": false
+  "a": false,
+  "fix": "Responsibility: The state or fact of having a duty to deal with something or of having control over someone. / Accountability: The obligation of an individual or organization to account for its activities and accept responsibility."
  },
  {
   "ch": 1,
@@ -1233,7 +1244,8 @@
   "p": 15,
   "q": "The board of directors is responsible for managing the daily operational activities of all departments.",
   "a": false,
-  "ps": "2"
+  "ps": "2",
+  "fix": "The board provides direction, senior management manages daily activities, and managers plan and control departmental work."
  },
  {
   "ch": 2,
@@ -1247,7 +1259,8 @@
   "p": 15,
   "q": "Delegation means the manager is no longer responsible for checking the delegated work.",
   "a": false,
-  "ps": "2"
+  "ps": "2",
+  "fix": "Delegation gives a task or authority to another person, while the manager remains responsible for checking the work."
  },
  {
   "ch": 2,
@@ -1268,7 +1281,8 @@
   "p": 21,
   "q": "The board of directors is responsible for managing daily activities of departments.",
   "a": false,
-  "ps": "2"
+  "ps": "2",
+  "fix": "The board provides direction, senior management manages daily activities, and managers plan and control departmental work."
  },
  {
   "ch": 2,
@@ -1282,7 +1296,8 @@
   "p": 21,
   "q": "According to the passage, delegation of a task relieves the manager of ultimate responsibility.",
   "a": false,
-  "ps": "2"
+  "ps": "2",
+  "fix": "Delegation gives a task or authority to another person, while the manager remains responsible for checking the work."
  },
  {
   "ch": 2,
@@ -1296,7 +1311,8 @@
   "p": 21,
   "q": "Cooperating with other departments is discouraged in the reading passage.",
   "a": false,
-  "ps": "2"
+  "ps": "2",
+  "fix": "Employees should understand their roles, communicate with supervisors, and cooperate with other departments."
  },
  {
   "ch": 2,
@@ -1322,13 +1338,15 @@
   "ch": 2,
   "p": 18,
   "q": "Delegation means that a manager passes a task and all of their ultimate accountability to another employee.",
-  "a": false
+  "a": false,
+  "fix": "Delegation gives a task or authority to another person, while the manager remains responsible for checking the work."
  },
  {
   "ch": 2,
   "p": 18,
   "q": "The board of directors is responsible for the daily operations and administrative work of a company.",
-  "a": false
+  "a": false,
+  "fix": "The board provides direction, senior management manages daily activities, and managers plan and control departmental work."
  },
  {
   "ch": 2,
@@ -1352,7 +1370,8 @@
   "ch": 2,
   "p": 18,
   "q": "Teamwork is only useful in small organizations with no formal departments.",
-  "a": false
+  "a": false,
+  "fix": "Teamwork: The collaborative effort of a group of people working together to achieve a common goal."
  },
  {
   "ch": 2,
@@ -1370,14 +1389,16 @@
   "ch": 2,
   "p": 18,
   "q": "Delegation of authority should always be done verbally without any formal documentation.",
-  "a": false
+  "a": false,
+  "fix": "Delegation of authority must be documented and approved by senior management."
  },
  {
   "ch": 3,
   "p": 24,
   "q": "A procedure explains the general rules and high-level positions of an organization.",
   "a": false,
-  "ps": "3"
+  "ps": "3",
+  "fix": "A policy explains an important rule or position, while a procedure explains the steps employees must follow."
  },
  {
   "ch": 3,
@@ -1391,7 +1412,8 @@
   "p": 24,
   "q": "Approved documents can be implemented before receiving formal approval.",
   "a": false,
-  "ps": "3"
+  "ps": "3",
+  "fix": "Documents need approval before implementation and should be reviewed and updated."
  },
  {
   "ch": 3,
@@ -1405,7 +1427,8 @@
   "p": 24,
   "q": "Exceptions to policies do not need to be authorized or recorded.",
   "a": false,
-  "ps": "3"
+  "ps": "3",
+  "fix": "Exceptions should be authorized and recorded."
  },
  {
   "ch": 3,
@@ -1419,7 +1442,8 @@
   "p": 30,
   "q": "A policy explains the step-by-step actions employees must follow.",
   "a": false,
-  "ps": "3"
+  "ps": "3",
+  "fix": "A policy explains an important rule or position, while a procedure explains the steps employees must follow."
  },
  {
   "ch": 3,
@@ -1433,7 +1457,8 @@
   "p": 30,
   "q": "Documents can be implemented before receiving formal approval.",
   "a": false,
-  "ps": "3"
+  "ps": "3",
+  "fix": "Documents need approval before implementation and should be reviewed and updated."
  },
  {
   "ch": 3,
@@ -1447,7 +1472,8 @@
   "p": 30,
   "q": "Exceptions to policies should be authorized but do not need to be recorded.",
   "a": false,
-  "ps": "3"
+  "ps": "3",
+  "fix": "Exceptions should be authorized and recorded."
  },
  {
   "ch": 3,
@@ -1473,7 +1499,8 @@
   "ch": 3,
   "p": 27,
   "q": "Regulations are optional suggestions made by external industry experts that an organization can ignore.",
-  "a": false
+  "a": false,
+  "fix": "Regulation: A rule or directive made and maintained by an external authority, such as a government or industry regulator."
  },
  {
   "ch": 3,
@@ -1485,7 +1512,8 @@
   "ch": 3,
   "p": 27,
   "q": "A document's version number and effective date are unnecessary if the document has a clear title.",
-  "a": false
+  "a": false,
+  "fix": "Each document should show a version number and effective date."
  },
  {
   "ch": 3,
@@ -1497,7 +1525,8 @@
   "ch": 3,
   "p": 27,
   "q": "A guideline is a mandatory rule that must be followed under all circumstances.",
-  "a": false
+  "a": false,
+  "fix": "Guideline: A recommended practice or non-mandatory recommendation that provides guidance on how to achieve an objective."
  },
  {
   "ch": 3,
@@ -1509,7 +1538,8 @@
   "ch": 3,
   "p": 27,
   "q": "Compliance means choosing which regulations to follow based on convenience.",
-  "a": false
+  "a": false,
+  "fix": "Compliance: The act of adhering to relevant laws, regulations, standards, guidelines, and internal policies."
  },
  {
   "ch": 3,
@@ -1521,7 +1551,8 @@
   "ch": 3,
   "p": 27,
   "q": "Implementation of a policy should begin before formal management approval is received.",
-  "a": false
+  "a": false,
+  "fix": "Documents need approval before implementation and should be reviewed and updated."
  },
  {
   "ch": 4,
@@ -1535,7 +1566,8 @@
   "p": 33,
   "q": "Preventive controls are designed to find problems after they have already occurred.",
   "a": false,
-  "ps": "4"
+  "ps": "4",
+  "fix": "Preventive controls try to stop problems; detective controls find problems after they occur; corrective controls solve problems."
  },
  {
   "ch": 4,
@@ -1556,7 +1588,8 @@
   "p": 33,
   "q": "Once internal controls are established, they never need to be monitored or reviewed.",
   "a": false,
-  "ps": "4"
+  "ps": "4",
+  "fix": "Controls must be monitored regularly."
  },
  {
   "ch": 4,
@@ -1570,7 +1603,8 @@
   "p": 39,
   "q": "According to the passage, detective controls try to stop problems before they occur.",
   "a": false,
-  "ps": "4"
+  "ps": "4",
+  "fix": "Preventive controls try to stop problems; detective controls find problems after they occur; corrective controls solve problems."
  },
  {
   "ch": 4,
@@ -1591,7 +1625,8 @@
   "p": 39,
   "q": "Separation of duties increases the possibility of fraud or error.",
   "a": false,
-  "ps": "4"
+  "ps": "4",
+  "fix": "Separation of duties divides a task between people and reduces the possibility of fraud or error."
  },
  {
   "ch": 4,
@@ -1605,7 +1640,8 @@
   "p": 39,
   "q": "Protecting working time is not a goal of internal controls.",
   "a": false,
-  "ps": "4"
+  "ps": "4",
+  "fix": "Internal controls protect money, equipment, information, buildings, and working time."
  },
  {
   "ch": 4,
@@ -1624,7 +1660,8 @@
   "ch": 4,
   "p": 36,
   "q": "Preventive controls are designed to identify errors or fraud after they have occurred.",
-  "a": false
+  "a": false,
+  "fix": "Preventive control: A control designed to stop errors or fraud before they occur."
  },
  {
   "ch": 4,
@@ -1648,7 +1685,8 @@
   "ch": 4,
   "p": 36,
   "q": "Once internal controls are established, they do not require ongoing monitoring.",
-  "a": false
+  "a": false,
+  "fix": "Controls must be monitored regularly."
  },
  {
   "ch": 4,
@@ -1660,19 +1698,22 @@
   "ch": 4,
   "p": 36,
   "q": "Detective controls try to stop a problem before it actually occurs.",
-  "a": false
+  "a": false,
+  "fix": "Preventive controls try to stop problems; detective controls find problems after they occur; corrective controls solve problems."
  },
  {
   "ch": 4,
   "p": 36,
   "q": "Internal controls can completely eliminate all risks and guarantee zero fraud.",
-  "a": false
+  "a": false,
+  "fix": "Internal control: A process implemented by management to provide reasonable assurance regarding the achievement of objectives."
  },
  {
   "ch": 4,
   "p": 36,
   "q": "An error is an intentional act of deception performed to secure unlawful gain.",
-  "a": false
+  "a": false,
+  "fix": "Error: An unintentional mistake, omission, or oversight in financial records or operational processes."
  },
  {
   "ch": 5,
@@ -1686,14 +1727,16 @@
   "p": 42,
   "q": "Risk management is a one-time activity that does not require continuous monitoring.",
   "a": false,
-  "ps": "5"
+  "ps": "5",
+  "fix": "Risk management identifies, analyzes, evaluates, treats, and monitors risks."
  },
  {
   "ch": 5,
   "p": 42,
   "q": "Likelihood refers to the severity or possible effect of a risk event.",
   "a": false,
-  "ps": "5"
+  "ps": "5",
+  "fix": "Likelihood means the chance of an event; impact means its possible effect."
  },
  {
   "ch": 5,
@@ -1735,7 +1778,8 @@
   "p": 48,
   "q": "Mitigation increases the likelihood and financial impact of a risk.",
   "a": false,
-  "ps": "5"
+  "ps": "5",
+  "fix": "Mitigation: The actions taken to reduce the likelihood and/or impact of an identified risk."
  },
  {
   "ch": 5,
@@ -1768,7 +1812,8 @@
   "ch": 5,
   "p": 45,
   "q": "Likelihood is the potential impact or severity of a risk event.",
-  "a": false
+  "a": false,
+  "fix": "Likelihood means the chance of an event; impact means its possible effect."
  },
  {
   "ch": 5,
@@ -1780,7 +1825,8 @@
   "ch": 5,
   "p": 45,
   "q": "Mitigation refers to actions taken to increase the chance of a risk occurring.",
-  "a": false
+  "a": false,
+  "fix": "Mitigation: The actions taken to reduce the likelihood and/or impact of an identified risk."
  },
  {
   "ch": 5,
@@ -1792,7 +1838,8 @@
   "ch": 5,
   "p": 45,
   "q": "Risk identification is the process of deciding which risks are acceptable.",
-  "a": false
+  "a": false,
+  "fix": "Risk identification: The process of finding, recognizing, and describing risks that could affect the organization."
  },
  {
   "ch": 5,
@@ -2699,30 +2746,6 @@
  {
   "ch": 3,
   "p": 25,
-  "q": "Choose the correct word: All employees must read and sign the information security ______.",
-  "o": [
-   "procedure",
-   "detective control",
-   "policy",
-   "improvement"
-  ],
-  "a": 2
- },
- {
-  "ch": 3,
-  "p": 25,
-  "q": "Choose the correct word: The ______ outlines how to perform monthly bank reconciliations.",
-  "o": [
-   "responsibility",
-   "procedure",
-   "event",
-   "internal audit"
-  ],
-  "a": 1
- },
- {
-  "ch": 3,
-  "p": 25,
   "q": "Choose the correct word: The financial institution must comply with the new ______ on data privacy.",
   "o": [
    "management",
@@ -2963,18 +2986,6 @@
  {
   "ch": 4,
   "p": 34,
-  "q": "Choose the correct word: Only employees with written ______ can enter the secure server room.",
-  "o": [
-   "contingency plan",
-   "authorization",
-   "risk level",
-   "internal auditor"
-  ],
-  "a": 1
- },
- {
-  "ch": 4,
-  "p": 34,
   "q": "Choose the correct word: The supervisor performs ______ of all high-value invoice payments.",
   "o": [
    "management",
@@ -2983,18 +2994,6 @@
    "employee"
   ],
   "a": 2
- },
- {
-  "ch": 4,
-  "p": 34,
-  "q": "Choose the correct word: The audit plan requires formal ______ from the audit committee.",
-  "o": [
-   "approval",
-   "delegation",
-   "standard",
-   "risk analysis"
-  ],
-  "a": 0
  },
  {
   "ch": 4,
@@ -3043,18 +3042,6 @@
    "teamwork"
   ],
   "a": 2
- },
- {
-  "ch": 4,
-  "p": 34,
-  "q": "Choose the correct word: Management performs a semi-annual ______ of the risk register.",
-  "o": [
-   "review",
-   "decision",
-   "internal auditor",
-   "delegation"
-  ],
-  "a": 0
  },
  {
   "ch": 4,
@@ -3127,18 +3114,6 @@
    "risk evaluation"
   ],
   "a": 1
- },
- {
-  "ch": 5,
-  "p": 43,
-  "q": "Choose the correct word: We must identify and analyze every operational ______.",
-  "o": [
-   "effective date",
-   "internal control",
-   "risk",
-   "corrective control"
-  ],
-  "a": 2
  },
  {
   "ch": 5,
