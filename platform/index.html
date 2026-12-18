@@ -121,7 +121,7 @@ body{background:radial-gradient(1000px 420px at 90% -8%,rgba(184,149,90,.09),tra
 .hero{border-radius:28px;padding-bottom:44px;background:radial-gradient(70% 100% at 100% 0%,rgba(233,216,184,.16),transparent 60%),linear-gradient(150deg,#86304D 0%,#6E2340 48%,#4A1529 100%);box-shadow:0 26px 50px -30px rgba(74,21,41,.7)}
 .hero::after{opacity:.7;bottom:20px}
 .hero h1{letter-spacing:-.005em}
-.stat{background:rgba(255,255,255,.07);backdrop-filter:blur(6px)}
+.stat{background:rgba(255,255,255,.07)}
 .sub{border-radius:24px;padding-top:28px;background:radial-gradient(120% 55% at 100% 0%,var(--st),transparent 62%),var(--surface);
   box-shadow:0 1px 2px rgba(40,25,30,.04),0 14px 30px -24px rgba(40,25,30,.35);transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s;animation:rise .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
 .sub:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(40,25,30,.05),0 22px 40px -24px rgba(40,25,30,.45)}
@@ -153,19 +153,20 @@ body{background:radial-gradient(1000px 420px at 90% -8%,rgba(184,149,90,.09),tra
 :root[data-theme="dark"]:not(.bw) body::before{opacity:.85}
 }
 @media screen{
-.sub,#next,.search input,.btn.ghost,.modal .sheet{backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-color:var(--glb)!important;box-shadow:var(--glsh)}
+.modal .sheet{backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
+.sub,#next,.search input,.btn.ghost{border-color:var(--glb)!important;box-shadow:var(--glsh)}
 .sub{background:radial-gradient(120% 55% at 100% 0%,color-mix(in srgb,var(--st) 70%,transparent),transparent 62%),var(--surface)}
 .sub:hover{box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 24px 44px -22px color-mix(in srgb,var(--b2) 55%,transparent)}
 #next{background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--st) 70%,transparent),transparent 60%),var(--surface)}
 .act{background:color-mix(in srgb,var(--st) 78%,transparent);border-color:color-mix(in srgb,var(--s) 14%,transparent)}
 .act.main{box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 20px -12px var(--b2)}
-.exd,.bst{background:var(--soft);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
+.exd,.bst{background:var(--soft)}
 .hero{box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 30px 60px -30px rgba(74,21,41,.75)}
 .hero .top::after{content:none}
 .stat{box-shadow:0 1px 0 rgba(255,255,255,.12) inset}
 .modal{background:rgba(30,15,20,.35);backdrop-filter:blur(6px) saturate(160%);-webkit-backdrop-filter:blur(6px) saturate(160%)}
 .toast{background:rgba(58,22,36,.82);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:0 10px 30px -10px rgba(0,0,0,.4)}
-.iconbtn{backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);background:rgba(255,255,255,.10)}
+.iconbtn{background:rgba(255,255,255,.10)}
 footer{border-color:var(--glb)}
 .search svg{z-index:1}
 }
@@ -218,12 +219,12 @@ footer{border-color:var(--glb)}
   function fmt(d){try{return new Date(d+'T12:00:00').toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}}
   function enc(h){return h?h.replace(/ /g,'%20'):h}
 
-  function isNew(s){var L=(window.DIPLOMA&&window.DIPLOMA.subjects||[]).filter(function(x){return x.isNew&&x.added}).sort(function(x,y){return(y.added>x.added?1:y.added<x.added?-1:0)||((y.seq||0)-(x.seq||0))}).slice(0,2);if(L.indexOf(s)<0)return false;var d=new Date(s.added+'T12:00:00');return!isNaN(d)&&(Date.now()-d.getTime())<7*864e5}
+  function isNew(s){if(!s||!s.added)return false;var L=(window.DIPLOMA&&window.DIPLOMA.subjects||[]).filter(function(x){return x.added}).slice().sort(function(x,y){return(y.added>x.added?1:y.added<x.added?-1:0)||((y.seq||0)-(x.seq||0))});return!!L[0]&&L[0].id===s.id}
   var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
   function exD(s){if(!s.examDate)return null;var d=new Date(s.examDate+'T17:45:00');return isNaN(d)?null:d}
   function left(s){var d=exD(s);if(!d)return null;var t=new Date();t.setHours(0,0,0,0);var x=new Date(d);x.setHours(0,0,0,0);return Math.round((x-t)/864e5)}
   function exLbl(s){var d=exD(s),n=left(s);if(!d)return'';var w=DAYS[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1);
-    var k=n<0?'انتهى':n===0?'اليوم':n===1?'بكرة':'باقي '+n+' أيام';if(n>10)k='باقي '+n+' يومًا';
+    var k=n<0?'انتهى':n===0?'اليوم':n===1?'بكرة':n===2?'باقي يومان':n<=10?'باقي '+n+' أيام':'باقي '+n+' يومًا';
     return'<span class="exd'+(n<0?' past':n<=2?' soon':'')+'">'+IC.c+'<b>'+esc(w)+'</b> · '+k+'</span>'}
   function best(s){try{var h=JSON.parse(localStorage.getItem('exam-hist-'+s.id)||'[]');if(!Array.isArray(h)||!h.length)return'';var b=0;h.forEach(function(x){if(x&&typeof x.p==='number'&&x.p>b)b=x.p});return'<span class="bst">أفضل نتيجة: <b>'+Math.round(b)+'%</b> · '+h.length+' محاولة</span>'}catch(e){return''}}
   function isReady(s){return s.status==='done'&&s.links&&Object.keys(s.links).length>0}
@@ -235,14 +236,14 @@ footer{border-color:var(--glb)}
     $('stats').innerHTML='<span class="stat">المواد: <b>'+S.length+'</b></span><span class="stat">جاهزة: <b>'+S.filter(isReady).length+'</b></span>'+((S.length-S.filter(isReady).length)?'<span class="stat">قريبًا: <b>'+(S.length-S.filter(isReady).length)+'</b></span>':'')+'<span class="stat">آخر تحديث: <b>'+esc(fmt(D.updated))+'</b></span>';
     $('upd').textContent='آخر تحديث: '+fmt(D.updated);
     var nx=S.filter(function(s){var n=left(s);return n!=null&&n>=0}).sort(function(a,b){return left(a)-left(b)})[0];
-    var nb=$('next');if(nb){if(nx){var n=left(nx);nb.hidden=false;nb.setAttribute('data-s',nx.id);nb.innerHTML='<div class="nx-l"><span>الاختبار القادم</span><b>'+esc(nx.name)+'</b><small>'+DAYS[exD(nx).getDay()]+' '+exD(nx).getDate()+'/'+(exD(nx).getMonth()+1)+' · 5:45 م</small></div><div class="nx-n"><b>'+(n===0?'اليوم':n)+'</b><small>'+(n===0?'بالتوفيق 🤍':n===1?'يوم':n<=10?'أيام':'يومًا')+'</small></div>'+(nx.links&&nx.links.digital?'<a class="nx-a" href="'+esc(enc(nx.links.digital))+'">ابدأ المراجعة ←</a>':'');}else nb.hidden=true}
+    var nb=$('next');if(nb){if(nx){var n=left(nx);nb.hidden=false;nb.setAttribute('data-s',nx.id);nb.innerHTML='<div class="nx-l"><span>الاختبار القادم</span><b>'+esc(nx.name)+'</b><small>'+DAYS[exD(nx).getDay()]+' '+exD(nx).getDate()+'/'+(exD(nx).getMonth()+1)+' · 5:45 م</small></div><div class="nx-n"><b>'+(n===0?'اليوم':n===1?'يوم':n===2?'يومان':n)+'</b><small>'+(n===0?'بالتوفيق 🤍':n===1?'واحد':n===2?'':n<=10?'أيام':'يومًا')+'</small></div>'+(nx.links&&nx.links.digital?'<a class="nx-a" href="'+esc(enc(nx.links.digital))+'">ابدأ المراجعة ←</a>':'');}else nb.hidden=true}
     var q=nz($('q').value.trim()),h='';
     S.map(function(s,i){return[s,i]}).sort(function(x,y){var a=left(x[0]),b=left(y[0]);var ua=a==null?999:(a<0?500+(-a):a),ub=b==null?999:(b<0?500+(-b):b);return(ua-ub)||(x[1]-y[1])}).map(function(x){return x[0]}).filter(function(s){return!q||nz(s.name).indexOf(q)>=0||nz(s.desc).indexOf(q)>=0||nz(s.kw).indexOf(q)>=0}).forEach(function(s,ix){
       var L=s.links||{};
       function a(k,href,label,main){return'<a class="act'+(href?'':' off')+(main?' main':'')+'" '+(href?'href="'+esc(enc(href))+'"'+(/^https?:/.test(href)?' target="_blank" rel="noopener"':''):'aria-disabled="true"')+'>'+IC[k]+label+'</a>'}
       h+='<article class="sub" data-s="'+esc(s.id)+'" style="--i:'+ix+'" id="'+esc(s.id)+'"><div class="hd"><div class="mono">'+esc((s.mono||s.name.replace(/^ال/,'')).charAt(0))+'</div><div><h2>'+esc(s.name)+(isNew(s)?'<span class="new">جديد</span>':'')+'</h2><div class="meta">'+esc([s.year||'',s.added?'أُضيفت '+fmt(s.added):''].filter(Boolean).join(' · '))+'</div></div></div>'
         +'<p class="desc">'+esc(s.desc||'')+'</p>'+((exLbl(s)||best(s))?'<div class="info">'+exLbl(s)+best(s)+'</div>':'')+'<div class="acts">'
-        +a('d',L.digital,'ملخص رقمي')+(L.printBW?'<a class="act" href="#" data-pr="'+esc(s.id)+'">'+IC.p+'للطباعة</a>':a('p',L.print,'للطباعة'))+a('e',L.exam,'الاختبار',true)+'</div>';
+        +(L.digital?a('d',L.digital,'ملخص رقمي'):'')+(L.printBW?'<a class="act" href="#" data-pr="'+esc(s.id)+'">'+IC.p+'للطباعة</a>':a('p',L.print,'للطباعة'))+a('e',L.exam,'الاختبار',true)+'</div>';
       if(L.extra&&L.extra.length)h+='<div class="extra">'+L.extra.map(function(x){return'<a href="'+esc(enc(x[1]))+'"'+(/^https?:/.test(x[1])?' target="_blank" rel="noopener"':'')+'>'+esc(x[0])+'</a>'}).join('')+'</div>';
       h+='</article>';
     });

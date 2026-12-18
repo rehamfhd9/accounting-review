@@ -150,12 +150,11 @@ html.bw .cover{padding-bottom:24px}html.bw .cover::after{display:none}
 :root[data-theme="dark"]:not(.bw) body::before{opacity:.85}
 }
 @media screen{
-:root:not(.bw) .box{backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-color:var(--glb);box-shadow:var(--glsh)}
-:root:not(.bw) .q,:root:not(.bw) .rv{backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:var(--glsh)}
+:root:not(.bw) .box{border-color:var(--glb);box-shadow:var(--glsh)}
+:root:not(.bw) .q,:root:not(.bw) .rv{box-shadow:var(--glsh)}
 :root:not(.bw) .tabs{background:var(--barbg);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);margin-inline:-14px;padding-inline:14px;border-radius:0 0 18px 18px}
 :root:not(.bw) .dock{background:var(--barbg)!important;backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-top:1px solid var(--glb)}
-:root:not(.bw) .bar a,:root:not(.bw) .bar button,:root:not(.bw) .btn.ghost{backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-color:var(--glb);box-shadow:0 1px 0 rgba(255,255,255,.5) inset}
-:root:not(.bw) .chip,:root:not(.bw) .tab,:root:not(.bw) .opt{backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%)}
+:root:not(.bw) .bar a,:root:not(.bw) .bar button,:root:not(.bw) .btn.ghost{border-color:var(--glb);box-shadow:0 1px 0 rgba(255,255,255,.5) inset}
 :root:not(.bw) .btn:not(.ghost){background:linear-gradient(150deg,var(--b1,var(--t1)),var(--b2,var(--t1)));color:#F8F1E4;box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 10px 22px -12px var(--b2,#000)}
 :root:not(.bw) .chip[aria-pressed="true"]{background:linear-gradient(150deg,var(--b1,var(--t1)),var(--b2,var(--t1)));color:#F8F1E4}
 }
@@ -196,6 +195,7 @@ html.bw .cover{padding-bottom:24px}html.bw .cover::after{display:none}
   function need(q){return q.min||q.items.length}
   function dT(q){return q.term||q[0]}function dD(q){return q.d||q[1]}
   function meta(q,k){var pg=ty(k)==='d'?(q.p!=null?q.p:D.defsPage):q.p;if(D.chs&&q.ch!=null)return CHL()+' '+D.chs[q.ch]+' · ص'+pg;return pg||''}
+  function qW(n){return n===1?'سؤال واحد':n===2?'سؤالان':(n>=3&&n<=10)?n+' أسئلة':n+' سؤالًا'}
   function pts(n){return n===1?'نقطة واحدة':n===2?'نقطتان':n<=10?n+' نقاط':n+' نقطة'}
 
   function fresh(){var ch={};if(D.chs)Object.keys(D.chs).forEach(function(k){ch[k]=true});if(D.parts){var pp={};PARTS.forEach(function(p){pp[p.k]=true});return{v:2,phase:'start',cfg:{preset:'all',parts:pp,ess:'all',short:false,ch:ch},paper:null,ans:{},cur:PARTS[0].k,warn:false,filter:'all'}}return D.plan?{v:2,phase:'start',cfg:{preset:'plan',parts:{d:false,e:true,m:true,t:true},ess:'plan',short:false,ch:ch},paper:null,ans:{},cur:'e',warn:false,filter:'all'}:{v:2,phase:'start',cfg:{preset:'all',parts:{d:true,e:true,m:true,t:true},ess:'all',short:false,ch:ch},paper:null,ans:{},cur:'d',warn:false,filter:'all'}}
@@ -244,7 +244,7 @@ html.bw .cover{padding-bottom:24px}html.bw .cover::after{display:none}
     var c=S.cfg,cn=counts(c),tot=0;PARTS.forEach(function(p){tot+=cn[p.k]});
     var h='<div class="stack">';
     if(D.plan){h+='<div class="box"><p class="lbl">تقسيم الاختبار المعتمد</p><table class="plan"><tbody>'+D.plan.map(function(r){return'<tr><td><b>'+esc(r[0])+'</b><br><small style="color:var(--muted)">'+esc(r[2])+'</small></td><td>'+esc(r[1])+'</td></tr>'}).join('')+'</tbody></table></div>'}
-    if(D.chs){h+='<div class="box"><p class="lbl">اختيار '+({'الفصل':'الفصول','الجزء':'الأجزاء','الوحدة':'الوحدات'}[D.chLabel]||(D.chLabel?'الوحدات':'الأبواب'))+'</p><div class="chips">'+Object.keys(D.chs).map(function(k){return'<button class="chip" data-a="ch" data-v="'+k+'" aria-pressed="'+!!(c.ch&&c.ch[k])+'">'+CHL()+' '+D.chs[k]+(D.chT?' <small>'+esc(D.chT[k])+'</small>':'')+'</button>'}).join('')+'</div></div>'}
+    if(D.chs){h+='<div class="box"><p class="lbl">اختيار '+({'الفصل':'الفصول','الجزء':'الأجزاء','الوحدة':'الوحدات'}[D.chLabel]||(D.chLabel?'الوحدات':'الأبواب'))+'</p><div class="chips">'+Object.keys(D.chs).map(function(k){return'<button class="chip" data-a="ch" data-v="'+k+'" aria-pressed="'+!!(c.ch&&c.ch[k])+'">'+CHL()+' '+D.chs[k]+(D.chT?'<small>: '+esc(D.chT[k])+'</small>':'')+'</button>'}).join('')+'</div></div>'}
     var hasTag=(BANK.e||[]).some(function(q){return q.tag});
     h+='<div class="box">'+(D.plan?'<p class="lbl">نوع الاختبار</p><div class="preset">'
       +'<button class="pre" data-a="preset" data-v="plan" aria-pressed="'+(c.preset==='plan')+'"><b>حسب تقسيم الدكتور</b><span>صح وخطأ + اختياري + المقالي المعتمد</span></button>'
@@ -258,12 +258,12 @@ html.bw .cover{padding-bottom:24px}html.bw .cover::after{display:none}
       +'<button class="chip" data-a="len" data-v="1" aria-pressed="'+!!c.short+'">قصير <small>('+SHORTN+' من كل جزء)</small></button></div></div>';
     h+='<div class="box"><table class="plan"><tbody>';
     PARTS.forEach(function(p){if(cn[p.k])h+='<tr><td>'+p.name+'</td><td>'+cn[p.k]+'</td></tr>'});
-    h+='<tr><td><b>المجموع</b></td><td>'+tot+' سؤال</td></tr></tbody></table>'
+    h+='<tr><td><b>المجموع</b></td><td>'+qW(tot)+'</td></tr></tbody></table>'
       +'<div class="row" style="margin-top:12px"><button class="btn" data-a="go"'+(tot?'':' disabled')+'>ابدأ الاختبار</button>'
       +(S.paper&&S.phase==='paused'?'<button class="btn ghost" data-a="resume">إكمال المحاولة السابقة</button>':'')
       +'</div><p class="hint">الأسئلة والخيارات تتلخبط كل محاولة، وإجاباتك تنحفظ تلقائيًا. التصحيح يظهر بعد الإنهاء.</p></div>';
     var hist=ld(HKEY);if(!Array.isArray(hist))hist=[];
-    if(hist.length){h+='<div class="box"><p class="lbl">محاولاتك السابقة</p><ul class="hist">'+hist.slice(-6).reverse().map(function(x){return'<li><span>'+esc(new Date(x.t).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'short'}))+' · '+x.n+' سؤال</span><b>'+x.p+'%</b></li>'}).join('')+'</ul></div>'}
+    if(hist.length){h+='<div class="box"><p class="lbl">محاولاتك السابقة</p><ul class="hist">'+hist.slice(-6).reverse().map(function(x){return'<li><span>'+esc(new Date(x.t).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'short'}))+' · '+qW(x.n)+'</span><b>'+x.p+'%</b></li>'}).join('')+'</ul></div>'}
     h+='</div>';app.innerHTML=h;
   }
 
@@ -299,7 +299,7 @@ html.bw .cover{padding-bottom:24px}html.bw .cover::after{display:none}
     var st=stats(),h='<div class="tabs">';
     A.forEach(function(p){var d=0;S.paper[p.k].forEach(function(it){if(isAns(p.k,it.i))d++});h+='<button class="tab sec-'+p.k+(p.k===S.cur?' on':'')+'" data-a="tab" data-v="'+p.k+'">'+p.short+' <small>'+d+'/'+S.paper[p.k].length+'</small></button>'});
     h+='</div><div class="prog"><i style="width:'+(st.tot?st.done/st.tot*100:0)+'%"></i></div>';
-    if(S.warn){h+='<div class="warn"><b>باقي '+(st.tot-st.done)+' سؤال ما انحل.</b> ممكن الرجوع والإكمال، أو الإنهاء على كذا.<div class="row" style="margin-top:8px"><button class="btn ghost" data-a="gofirst">وديني لأول سؤال ناقص</button><button class="btn" data-a="force">إنهاء على كذا</button></div></div>'}
+    if(S.warn){h+='<div class="warn"><b>باقي '+qW(st.tot-st.done)+((st.tot-st.done)>=3&&(st.tot-st.done)<=10?' ما انحلت.':' ما انحل.')+'</b> ممكن الرجوع والإكمال، أو الإنهاء على كذا.<div class="row" style="margin-top:8px"><button class="btn ghost" data-a="gofirst">وديني لأول سؤال ناقص</button><button class="btn" data-a="force">إنهاء على كذا</button></div></div>'}
     h+='<section class="sec-'+S.cur+'">';
     S.paper[S.cur].forEach(function(it,n){h+=qHTML(S.cur,it,n+1)});
     var idx=A.map(function(p){return p.k}).indexOf(S.cur);
@@ -322,8 +322,8 @@ html.bw .cover{padding-bottom:24px}html.bw .cover::after{display:none}
     var h='<div class="rv '+cls+'"><span class="tag '+cls+'">'+tg+'</span> <small style="color:var(--muted)">'+esc(partOf(k).short)+' · '+esc(meta(q,k))+'</small>';
     var T=ty(k),OF=(partOf(k)||{}).of||'تعريف';
     if(T==='d'){h+='<p><b>«<bdi dir="auto">'+esc(dT(q))+'</bdi>»</b></p>'+(a!==undefined&&a!==i?'<p class="y">إجابتك: <bdi dir="auto">'+esc(dD(BANK[k][a]))+'</bdi> <small>(هذا '+OF+' «<bdi dir="auto">'+esc(dT(BANK[k][a]))+'</bdi>»)</small></p>':a===undefined?'<p class="y">بدون إجابة</p>':'')+'<p class="r" dir="auto">'+esc(dD(q))+'</p>'}
-    else if(T==='m'){h+='<p dir="auto"><b>'+esc(q.q)+'</b></p>'+(a!==q.a?'<p class="y">إجابتك: <bdi dir="auto">'+(a===undefined?'بدون إجابة':esc(q.o[a]))+'</bdi></p>':'')+'<p class="r">الصحيح: <bdi dir="auto">'+esc(q.o[q.a])+'</bdi></p>'}
-    else if(T==='t'){h+='<p dir="auto"><b>'+esc(q.q)+'</b></p><p class="'+(a===q.a?'r':'y')+'">إجابتك: '+(a===undefined?'بدون إجابة':a?'صح':'خطأ')+' · الصحيح: <b>'+(q.a?'صح':'خطأ')+'</b></p>'+(q.fix?'<p class="fx">التصحيح: '+esc(q.fix)+'</p>':'')}
+    else if(T==='m'){h+='<p dir="auto"><b>'+esc(q.q)+'</b></p>'+(a!==q.a?'<p class="y">إجابتك: <bdi dir="auto">'+(a===undefined?'بدون إجابة':esc(q.o[a]))+'</bdi></p>':'')+'<p class="r">الصحيح: <bdi dir="auto">'+esc(q.o[q.a])+'</bdi></p>'+(q.ar?'<p class="fx">الترجمة: '+esc(q.ar)+'</p>':'')}
+    else if(T==='t'){h+='<p dir="auto"><b>'+esc(q.q)+'</b></p><p class="'+(a===q.a?'r':'y')+'">إجابتك: '+(a===undefined?'بدون إجابة':a?'صح':'خطأ')+' · الصحيح: <b>'+(q.a?'صح':'خطأ')+'</b></p>'+(q.fix?'<p class="fx">التصحيح: '+esc(q.fix)+'</p>':'')+(q.kw?'<p class="fx">الكلمة المفتاحية: <b dir="ltr">'+esc(q.kw)+'</b></p>':'')+(q.ar?'<p class="fx">الترجمة: '+esc(q.ar)+'</p>':'')}
     else{
       var sel=a||[];h+='<p><b>'+esc(q.q)+'</b> <small>('+Math.round(sc*need(q))+' من '+need(q)+')</small></p><ul>';
       q.items.forEach(function(t){var j=-1;it.o.forEach(function(o,x){if(o.t===t)j=x});var got=sel.indexOf(j)>=0;h+='<li class="'+(got?'ok':'miss')+'">'+(got?'✓ ':'✗ فاتتك: ')+esc(t)+'</li>'});

@@ -262,14 +262,43 @@ html.bw .cover{padding-bottom:24px}html.bw .cover::after{display:none}
 @media screen{
 :root:not(.bw) .bar,:root:not(.bw) .chtabs{background:var(--barbg);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);margin-inline:-14px;padding-inline:14px;border-bottom:1px solid var(--glb)}
 :root:not(.bw) .chtabs{border-bottom:none;border-radius:0 0 18px 18px}
-:root:not(.bw) .bar a,:root:not(.bw) .bar button,:root:not(.bw) .toc a,:root:not(.bw) .pch,:root:not(.bw) .nextch button{backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border-color:var(--glb);box-shadow:var(--glsh)}
+:root:not(.bw) .bar a,:root:not(.bw) .bar button,:root:not(.bw) .toc a,:root:not(.bw) .pch,:root:not(.bw) .nextch button{border-color:var(--glb);box-shadow:var(--glsh)}
 :root:not(.bw) .bar .main{border-color:var(--t1)}
-:root:not(.bw) .chtab{backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);box-shadow:var(--glsh)}
+:root:not(.bw) .chtab{box-shadow:var(--glsh)}
 :root:not(.bw) .card,:root:not(.bw) .box,:root:not(.bw) .dd,:root:not(.bw) .gloss,:root:not(.bw) table,:root:not(.bw) ul.lst li,:root:not(.bw) .p,:root:not(.bw) .chain .st div{box-shadow:0 1px 0 rgba(255,255,255,.55) inset,0 8px 22px -18px rgba(60,30,40,.3)}
 :root:not(.bw) .banner{background:linear-gradient(150deg,var(--b1,var(--c)),var(--b2,var(--c)));color:#F8F1E4;box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 16px 34px -22px var(--b2,#000)}
 :root[data-theme="dark"]:not(.bw) .banner{color:#F8F1E4}
 :root[data-theme="dark"]:not(.bw) .banner small{color:#F8F1E4}
 }
+
+/* الإنجليزي (تلخيص هيفاء) */
+:root{--hy:#FFE57F;--ho:#FFC58A;--hg:#B5E39A;--hp:#F6AFCB;--hb:#A9D2F3;--hv:#D3BAF1}
+[data-theme="dark"]{--hy:#7A6A1F;--ho:#7D5326;--hg:#3F6A2C;--hp:#7A3954;--hb:#2F5878;--hv:#5A4480}
+mark{padding:0 3px;border-radius:4px;color:inherit}
+mark.hy{background:var(--hy)}mark.ho{background:var(--ho)}mark.hg{background:var(--hg)}mark.hp{background:var(--hp)}mark.hb{background:var(--hb)}mark.hv{background:var(--hv)}
+.mqe.hy{--hl:var(--hy)}.mqe.ho{--hl:var(--ho)}.mqe.hg{--hl:var(--hg)}.mqe.hp{--hl:var(--hp)}.mqe.hb{--hl:var(--hb)}.mqe.hv{--hl:var(--hv)}
+.mqe .qh{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+.mqe .qn{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;background:var(--hl,var(--t1-t))}
+.mqe .qh>div{flex:1;min-width:0}
+.mqe .qe{margin:0;font-weight:700;font-size:15px;text-align:left;line-height:1.5}
+.mqe .qa{margin:2px 0 0;font-weight:800;font-size:14px;color:var(--t1)}
+.mqe ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.mqe li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;padding:5px 10px;border-radius:10px;direction:ltr}
+.mqe li .oe{text-align:left;font-size:14px;min-width:0}
+.mqe li .oe i{font-style:normal;font-weight:800;color:var(--muted)}
+.mqe li .oa{direction:rtl;text-align:right;color:var(--muted);font-size:13.5px;margin-left:auto}
+.mqe li.ok{background:#E4F1E8;border:1px solid #B7D8C2;font-weight:700}
+[data-theme="dark"] .mqe li.ok{background:#21372A;border-color:#3D6B4E}
+.mqe li.ok .oa{color:var(--ink)}
+.mqe .qnote{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin:8px 0 0;padding-top:6px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--muted)}
+.mqe .qnote em{font-style:normal;font-weight:700;color:var(--ink);border-bottom:3px solid var(--hl,var(--t1))}
+.tfe li{align-items:flex-start}
+.tfe .tfn{flex:none;color:var(--muted);font-size:12px;min-width:18px;padding-top:3px}
+.tfe .tx{display:flex;flex-direction:column;flex:1;min-width:0}
+.tfe .te{text-align:left;font-size:14px;line-height:1.6}
+.tfe .ta{color:var(--muted);font-size:13px}
+.mqe li::before,.tfe li::before{display:none!important;content:none!important}
+.tterm td.tn{color:var(--muted);font-size:12px;text-align:center;width:28px}
 </style>
 </head>
 <body>
@@ -287,14 +316,17 @@ html.bw .cover{padding-bottom:24px}html.bw .cover::after{display:none}
   function setTh(t){document.documentElement.setAttribute('data-theme',t||'light');$('theme').textContent=t==='dark'?'فاتح':'داكن';if(!PRINT)try{localStorage.setItem('diploma-theme',t)}catch(e){}}
   setTh(th||'light');$('theme').onclick=function(){setTh(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')};
   function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-  function fm(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b class="hl">$1</b>').replace(/\u26A0\uFE0F?/g,'<i class="wr" title="عبارة غير مكتملة في الملزمة"></i>')}
-  function box(t,items,c2){return'<div class="box">'+(t?'<p class="bt">'+esc(t)+'</p>':'')+'<ol'+(c2?' class="c2"':'')+'>'+items.map(function(x){return'<li>'+fm(x)+'</li>'}).join('')+'</ol></div>'}
+  function fm(s){return esc(s).replace(/\[\[([yogpbv])\|(.+?)\]\]/g,'<mark class="h$1">$2</mark>').replace(/\*\*(.+?)\*\*/g,'<b class="hl">$1</b>').replace(/\u26A0\uFE0F?/g,'<i class="wr" title="عبارة غير مكتملة في الملزمة"></i>')}
+  function box(t,items,c2){return'<div class="box">'+(t?'<p class="bt">'+esc(t)+'</p>':'')+'<ol'+(c2?' class="c2"':'')+'>'+items.map(function(x){var s=String(x).replace(/(\*\*[^*]+\*\*|[^:]+):\s*$/,'$1');return'<li>'+fm(s)+'</li>'}).join('')+'</ol></div>'}
   function blk(b){
     switch(b.t){
       case 'p':return'<p class="p blk">'+fm(b.text)+'</p>';
       case 'sub':return'<h3 class="subh">'+esc(b.text)+'</h3>';
       case 'list':return'<ul class="lst blk">'+b.items.map(function(x,i){return'<li><b>'+(i+1)+'</b>'+fm(x)+'</li>'}).join('')+'</ul>';
       case 'tfl':return '<div class="blk box tfl '+(b.ok?'ok':'no')+'"><ol>'+b.items.map(function(x){return '<li><span class="tfm">'+(b.ok?'✓':'✗')+'</span><span>'+fm(x[1])+'</span></li>'}).join('')+'</ol></div>';
+      case 'mcqe':return '<div class="blk box mqe'+(b.hc?' h'+b.hc:'')+'"><div class="qh"><span class="qn">'+esc(b.n)+'</span><div><p class="qe" dir="ltr">'+fm(b.q)+'</p><p class="qa">'+fm(b.qa)+'</p></div></div><ul>'+b.o.map(function(o,i){return '<li'+(i===b.a?' class="ok"':'')+'><span class="oe" dir="ltr"><i>'+'ABCD'[i]+'.</i> '+fm(o[0])+'</span><span class="oa">'+(i===b.a?'✓ ':'')+fm(o[1])+'</span></li>'}).join('')+'</ul>'+(b.note?'<p class="qnote"><span>'+fm(b.note)+'</span><span class="lk">كلمة الربط: <em dir="ltr">'+esc(b.link)+'</em></span></p>':'')+'</div>';
+      case 'tfe':return '<div class="blk box tfl tfe '+(b.ok?'ok':'no')+'"><ol>'+b.items.map(function(x,i){return '<li><span class="tfm">'+(b.ok?'✓':'✗')+'</span><span class="tfn">'+(b.start+i)+'</span><span class="tx"><span dir="ltr" class="te">'+fm(x[0])+'</span><span class="ta">'+fm(x[1])+'</span></span></li>'}).join('')+'</ol></div>';
+      case 'terms2':return '<div class="blk tterm"><table dir="ltr"><thead><tr><th>#</th><th>English Term</th><th dir="rtl">المقابل العربي</th></tr></thead><tbody>'+b.rows.map(function(r){return'<tr><td class="tn">'+r[0]+'</td><td>'+esc(r[1])+'</td><td dir="rtl">'+esc(r[2])+'</td></tr>'}).join('')+'</tbody></table></div>';
       case 'mcql':return b.items.map(function(x){return '<div class="blk box mq"><p class="mqq"><b>'+esc(x.n)+'.</b> '+fm(x.q)+'</p><ul>'+x.o.map(function(o,i){return '<li'+(i===x.a?' class="ok"':'')+'><i>'+['أ','ب','ج','د'][i]+'</i> '+fm(o)+(i===x.a?' ✓':'')+'</li>'}).join('')+'</ul></div>'}).join('');
       case 'src':return'<div class="srcn blk"><i class="wr"></i> '+esc(b.text)+'</div>';
       case 'pts':return'<div class="blk'+(b.items.length>3?' big':'')+'">'+box(b.title,b.items,b.cols===2)+'</div>';
@@ -303,7 +335,7 @@ html.bw .cover{padding-bottom:24px}html.bw .cover::after{display:none}
       case 'note':return'<div class="note blk">'+fm(b.text)+'</div>';
       case 'cards':return'<div class="cards blk k'+(b.cols||2)+(b.items.length>5?' big':'')+'">'+b.items.map(function(x){return'<div class="card"><b dir="auto">'+esc(x[0])+'</b><span dir="auto">'+fm(x[1])+'</span></div>'}).join('')+'</div>';
       case 'compare':return'<div class="compare blk">'+b.items.map(function(x){return'<div class="side"><b>'+esc(x[0])+'</b><span>'+fm(x[1])+'</span></div>'}).join('')+'</div>';
-      case 'chain':return'<div class="chain blk big">'+b.items.map(function(x){return'<div class="st"><div><b>'+esc(x[0])+'</b>: '+fm(x[1])+'</div></div>'}).join('')+'</div>';
+      case 'chain':return'<div class="chain blk big">'+b.items.map(function(x){var d=String(x[1]==null?'':x[1]).trim();return'<div class="st"><div><b>'+esc(x[0])+'</b>'+(d?': '+fm(d):'')+'</div></div>'}).join('')+'</div>';
       case 'levels':var k=['g','y','r'];return'<div class="levels blk">'+b.items.map(function(x,i){return'<div class="lv '+k[i%3]+'"><b>'+esc(x[0])+'</b>'+esc(x[1])+'</div>'}).join('')+'</div>';
       case 'gloss':return'<div class="gloss blk big">'+(b.p?'<p class="gp">'+esc(b.p)+'</p>':'')+'<div class="gl gh"><span dir="ltr">Term</span><span>المقابل العربي</span><span dir="ltr">Meaning</span></div>'+b.rows.map(function(r){return'<div class="gl"><b dir="ltr">'+esc(r[0])+'</b><i>'+esc(r[1])+'</i><span dir="ltr">'+esc(r[2])+'</span></div>'}).join('')+'</div>';
       case 'terms':return'<div class="blk tterm"><table dir="ltr"><thead><tr><th>English Term</th><th dir="rtl">المقابل العربي</th></tr></thead><tbody>'+b.rows.map(function(r){return'<tr><td>'+esc(r[0])+'</td><td dir="rtl">'+esc(r[1])+'</td></tr>'}).join('')+'</tbody></table>'+(b.p?'<p class="gp">'+esc(b.p)+'</p>':'')+'</div>';
@@ -322,7 +354,7 @@ html.bw .cover{padding-bottom:24px}html.bw .cover::after{display:none}
       var B=s.blocks,j=0;while(j<B.length){if(B[j].t==='sub'){var g=blk(B[j]);j++;while(j<B.length&&/^(p|note|foot)$/.test(B[j].t)){g+=blk(B[j]);j++}var nb=j<B.length&&B[j].t!=='sub'?blk(B[j]):'';if(nb&&nb.indexOf(' big')<0&&nb.indexOf('blk big')<0){g+=nb;j++;h+='<div class="kp">'+g+'</div>'}else h+='<div class="kp ka">'+g+'</div>'}else{h+=blk(B[j]);j++}}
       h+='<div class="nextch">'+(i>0?'<button data-ch="'+(i-1)+'">→ '+esc(S.summary[i-1].tag)+'</button>':'<span></span>')+(i<S.summary.length-1?'<button data-ch="'+(i+1)+'">'+esc(S.summary[i+1].tag)+' ←</button>':'')+'</div></section>';
     });
-    h+='<footer><span>إعداد: رهام فهد الداود</span><span>المصدر: '+esc(S.sources&&S.sources.m||'')+'</span></footer>';
+    h+='<footer><span>'+esc((S.byLabel||'إعداد')+': '+(S.byName||'رهام فهد الداود'))+'</span><span>المصدر: '+esc(S.sources&&S.sources.m||'')+'</span></footer>';
     $('app').innerHTML=h;
     $('app').onclick=function(e){var b=e.target.closest('[data-ch]');if(!b)return;var n=+b.dataset.ch;
       [].forEach.call(document.querySelectorAll('section.chap'),function(x,i){x.hidden=i!==n});
@@ -333,9 +365,9 @@ html.bw .cover{padding-bottom:24px}html.bw .cover::after{display:none}
   function render(){
     var S=window.SUBJECT;
     if(!S||!S.summary){$('exam').hidden=true;document.querySelector('.pwrap').hidden=true;$('app').innerHTML='<p class="err">ما لقيت ملخص هذي المادة. الرجوع <a href="index.html">لكل المواد</a>.</p>';return}
-    document.title='ملخص '+S.name+' — إعداد: رهام فهد الداود';
+    var BY=(S.byLabel||'إعداد')+': '+(S.byName||'رهام فهد الداود');document.title='ملخص '+S.name+' — '+BY;
     if(S.mcq||S.exam)$('exam').href='exam.html?s='+sid;else $('exam').hidden=true;$('pdf').href='#';$('pdf').onclick=function(e){e.preventDefault();var d=$('pch');d.hidden=!d.hidden};$('pc1').href=sid+'.pdf';$('pc2').href=sid+'-bw.pdf';
-    var h='<header class="cover"><small>ملخص مقرر · '+esc(S.year||'')+'</small><h1>'+esc(S.name)+'</h1>'+(S.scope?'<p>'+esc(S.scope)+'</p>':'')+'<p>إعداد: رهام فهد الداود</p></header>';
+    var h='<header class="cover"><small>ملخص مقرر · '+esc(S.year||'')+'</small><h1>'+esc(S.name)+'</h1>'+(S.scope?'<p>'+esc(S.scope)+'</p>':'')+'<p>'+esc((S.byLabel||'إعداد')+': '+(S.byName||'رهام فهد الداود'))+'</p></header>';
     if(S.chapters)return renderCh(S,h);
     h+='<nav class="toc">'+S.summary.map(function(s,i){return'<a href="#s'+i+'">'+(i+1)+'. '+esc(s.title)+'</a>'}).join('')+'</nav>';
     S.summary.forEach(function(s,i){
@@ -345,7 +377,7 @@ html.bw .cover{padding-bottom:24px}html.bw .cover::after{display:none}
       if(hb)h+='<div class="headkeep">'+hb+'</div>';
       h+='</section>';
     });
-    h+='<footer><span>إعداد: رهام فهد الداود</span><span>المصدر: '+esc(S.sources&&S.sources.m||'')+' (م = الملف)</span></footer>';
+    h+='<footer><span>'+esc((S.byLabel||'إعداد')+': '+(S.byName||'رهام فهد الداود'))+'</span><span>المصدر: '+esc(S.sources&&S.sources.m||'')+' (م = الملف)</span></footer>';
     $('app').innerHTML=h;
     document.documentElement.setAttribute('data-ready','1');
   }
