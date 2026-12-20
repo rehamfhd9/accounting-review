@@ -162,9 +162,9 @@ html.bw .cover{padding-bottom:24px}html.bw .cover::after{display:none}
 .opt.ibad{border-color:var(--bad)!important;background:color-mix(in srgb,var(--bad) 12%,var(--surface))!important;color:var(--ink)!important;opacity:1!important}
 .opt[disabled]{cursor:default}
 .ifb{margin-top:8px;padding:8px 11px;border-radius:11px;font-size:14px;border:1px solid}
-.ifb.ok{border-color:color-mix(in srgb,var(--ok) 45%,transparent);background:color-mix(in srgb,var(--ok) 9%,var(--surface))}
-.ifb.no{border-color:color-mix(in srgb,var(--bad) 45%,transparent);background:color-mix(in srgb,var(--bad) 8%,var(--surface))}
-.ifb b{display:block;margin-bottom:2px}.ifb.ok b{color:var(--ok)}.ifb.no b{color:var(--bad)}
+.ifb.iy{border-color:color-mix(in srgb,var(--ok) 45%,transparent);background:color-mix(in srgb,var(--ok) 9%,var(--surface))}
+.ifb.ix{border-color:color-mix(in srgb,var(--bad) 45%,transparent);background:color-mix(in srgb,var(--bad) 8%,var(--surface))}
+.ifb b{display:block;margin-bottom:2px}.ifb.iy b{color:var(--ok)}.ifb.ix b{color:var(--bad)}
 .ifb p{margin:3px 0 0}
 </style>
 </head>
@@ -269,14 +269,14 @@ html.bw .cover{padding-bottom:24px}html.bw .cover::after{display:none}
     h+='<tr><td><b>المجموع</b></td><td>'+qW(tot)+'</td></tr></tbody></table>'
       +'<div class="row" style="margin-top:12px"><button class="btn" data-a="go"'+(tot?'':' disabled')+'>ابدأ الاختبار</button>'
       +(S.paper&&S.phase==='paused'?'<button class="btn ghost" data-a="resume">إكمال المحاولة السابقة</button>':'')
-      +'</div><p class="hint">الأسئلة والخيارات تتلخبط كل محاولة، وإجاباتك تنحفظ تلقائيًا. التصحيح يظهر فور اختيار الإجابة (ما تقدر تغيّرها بعدها)، والمقالي يتصحح بعد الإنهاء.</p></div>';
+      +'</div><p class="hint">الأسئلة والخيارات تتلخبط كل محاولة، وإجاباتك تنحفظ تلقائيًا. التصحيح يظهر فور اختيار الإجابة بدون إمكانية تغييرها، والمقالي يتصحح بعد الإنهاء.</p></div>';
     var hist=ld(HKEY);if(!Array.isArray(hist))hist=[];
     if(hist.length){h+='<div class="box"><p class="lbl">محاولاتك السابقة</p><ul class="hist">'+hist.slice(-6).reverse().map(function(x){return'<li><span>'+esc(new Date(x.t).toLocaleDateString('ar-SA-u-nu-latn',{day:'numeric',month:'short'}))+' · '+qW(x.n)+'</span><b>'+x.p+'%</b></li>'}).join('')+'</ul></div>'}
     h+='</div>';app.innerHTML=h;
   }
 
   /* ===== الحل ===== */
-  function fb(ok,txt){return '<div class="ifb '+(ok?'ok':'no')+'"><b>'+(ok?'✓ صح':'✗ خطأ')+'</b>'+(txt||'')+'</div>'}
+  function fb(ok,txt){return '<div class="ifb '+(ok?'iy':'ix')+'"><b>'+(ok?'✓ صح':'✗ خطأ')+'</b>'+(txt||'')+'</div>'}
   function qHTML(k,it,n){
     var i=it.i,q=BANK[k][i],key=K(k,i),a=S.ans[key];
     var h='<article class="q'+(isAns(k,i)?' done':'')+'" data-k="'+k+'" data-i="'+i+'"><div class="qh"><span class="no">'+n+'</span><p class="qt">';
