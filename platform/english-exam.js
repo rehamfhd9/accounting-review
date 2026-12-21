@@ -17,11 +17,13 @@
 };
   S.parts = [
  {
-  "k": "m",
-  "src": "mcq",
-  "type": "m",
-  "name": "الاختيار من متعدد",
-  "short": "الاختيار"
+  "k": "r",
+  "src": "tr",
+  "type": "d",
+  "name": "ترجمة المصطلحات (إنجليزي ← عربي)",
+  "short": "الترجمة",
+  "verb": "ترجم",
+  "of": "ترجمة"
  },
  {
   "k": "t",
@@ -31,13 +33,20 @@
   "short": "صح وخطأ"
  },
  {
-  "k": "r",
-  "src": "tr",
+  "k": "m",
+  "src": "mcq",
+  "type": "m",
+  "name": "الاختيار من متعدد",
+  "short": "الاختيار"
+ },
+ {
+  "k": "x",
+  "src": "mt",
   "type": "d",
-  "name": "ترجمة المصطلحات (إنجليزي ← عربي)",
-  "short": "الترجمة",
-  "verb": "ترجم",
-  "of": "ترجمة"
+  "name": "التوصيل (صل المصطلح بتعريفه)",
+  "short": "التوصيل",
+  "verb": "صل المصطلح بتعريفه",
+  "of": "تعريف"
  }
 ];
   S.mcq = [
@@ -1661,6 +1670,248 @@
   "p": 16,
   "term": "Risk owner",
   "d": "مالك الخطر"
+ }
+];
+  S.mt = [
+ {
+  "ch": 1,
+  "p": 7,
+  "term": "Governance",
+  "d": "The system of rules, practices, and processes by which an organization is directed and controlled."
+ },
+ {
+  "ch": 1,
+  "p": 7,
+  "term": "Organization",
+  "d": "An organized group of people with a particular purpose, such as a business, society, or association."
+ },
+ {
+  "ch": 1,
+  "p": 7,
+  "term": "Internal audit",
+  "d": "An independent, objective assurance and consulting activity designed to add value and improve operations."
+ },
+ {
+  "ch": 1,
+  "p": 7,
+  "term": "Internal auditor",
+  "d": "A professional who performs audits to evaluate risk management, control, and governance processes."
+ },
+ {
+  "ch": 1,
+  "p": 7,
+  "term": "Management",
+  "d": "The group of people who are responsible for running an organization and making daily operational decisions."
+ },
+ {
+  "ch": 1,
+  "p": 7,
+  "term": "Board of directors",
+  "d": "A group of individuals elected to represent shareholders and oversee the management of an organization."
+ },
+ {
+  "ch": 1,
+  "p": 7,
+  "term": "Responsibility",
+  "d": "The state or fact of having a duty to deal with something or of having control over someone."
+ },
+ {
+  "ch": 1,
+  "p": 7,
+  "term": "Accountability",
+  "d": "The obligation of an individual or organization to account for its activities and accept responsibility."
+ },
+ {
+  "ch": 2,
+  "p": 16,
+  "term": "Organizational structure",
+  "d": "The framework that defines the hierarchy, reporting relationships, and functional areas of an organization."
+ },
+ {
+  "ch": 2,
+  "p": 16,
+  "term": "Department",
+  "d": "A specialized division within an organization that is responsible for a specific function or activity."
+ },
+ {
+  "ch": 2,
+  "p": 16,
+  "term": "Role",
+  "d": "The prescribed behavior, responsibilities, and tasks associated with a specific position in an organization."
+ },
+ {
+  "ch": 2,
+  "p": 16,
+  "term": "Position",
+  "d": "A formal job title or role within an organization's hierarchy."
+ },
+ {
+  "ch": 2,
+  "p": 16,
+  "term": "Authority",
+  "d": "The formal or legal power to make decisions, issue commands, and allocate resources."
+ },
+ {
+  "ch": 2,
+  "p": 16,
+  "term": "Decision",
+  "d": "A choice made from among available alternatives to guide an organization's actions or resolve a problem."
+ },
+ {
+  "ch": 2,
+  "p": 16,
+  "term": "Leadership",
+  "d": "The ability to influence, guide, and motivate individuals or teams to achieve organizational goals."
+ },
+ {
+  "ch": 2,
+  "p": 16,
+  "term": "Supervisor",
+  "d": "A person who oversees and directs the work, activities, and daily performance of employees."
+ },
+ {
+  "ch": 3,
+  "p": 7,
+  "term": "Policy",
+  "d": "A formal, high-level statement of principles, rules, and direction established by leadership."
+ },
+ {
+  "ch": 3,
+  "p": 7,
+  "term": "Procedure",
+  "d": "A series of established, specific steps or actions required to complete a particular process or task."
+ },
+ {
+  "ch": 3,
+  "p": 25,
+  "term": "Regulation",
+  "d": "A rule or directive made and maintained by an external authority, such as a government or industry regulator."
+ },
+ {
+  "ch": 3,
+  "p": 25,
+  "term": "Rule",
+  "d": "An explicit directive that states what must or must not be done in a specific situation."
+ },
+ {
+  "ch": 3,
+  "p": 25,
+  "term": "Guideline",
+  "d": "A recommended practice or non-mandatory recommendation that provides guidance on how to achieve an objective."
+ },
+ {
+  "ch": 3,
+  "p": 25,
+  "term": "Instruction",
+  "d": "A detailed direction on how to perform a specific task or operate a system."
+ },
+ {
+  "ch": 3,
+  "p": 25,
+  "term": "Standard",
+  "d": "An established norm or requirement used as a consistent basis for comparison or quality control."
+ },
+ {
+  "ch": 3,
+  "p": 25,
+  "term": "Requirement",
+  "d": "Something that is mandatory or necessary, established by law, regulation, or internal policy."
+ },
+ {
+  "ch": 4,
+  "p": 34,
+  "term": "Internal control",
+  "d": "A process implemented by management to provide reasonable assurance regarding the achievement of objectives."
+ },
+ {
+  "ch": 4,
+  "p": 34,
+  "term": "Control activity",
+  "d": "The specific policies, procedures, and actions designed to ensure that management's risk responses are carried out."
+ },
+ {
+  "ch": 4,
+  "p": 34,
+  "term": "Preventive control",
+  "d": "A control designed to stop errors or fraud before they occur."
+ },
+ {
+  "ch": 4,
+  "p": 34,
+  "term": "Detective control",
+  "d": "A control designed to find and identify errors or fraud after they have occurred."
+ },
+ {
+  "ch": 4,
+  "p": 34,
+  "term": "Corrective control",
+  "d": "A control designed to correct errors or problems that have been detected."
+ },
+ {
+  "ch": 4,
+  "p": 25,
+  "term": "Authorization",
+  "d": "The official permission or power granted to an individual to perform a specific action or access resources."
+ },
+ {
+  "ch": 4,
+  "p": 34,
+  "term": "Verification",
+  "d": "The act of checking and confirming that an activity or transaction is accurate and authorized."
+ },
+ {
+  "ch": 4,
+  "p": 25,
+  "term": "Approval",
+  "d": "The formal act of agreeing to or accepting a document, decision, or action."
+ },
+ {
+  "ch": 5,
+  "p": 7,
+  "term": "Risk",
+  "d": "The possibility of an event or action occurring that will adversely affect an organization's objectives."
+ },
+ {
+  "ch": 5,
+  "p": 43,
+  "term": "Risk management",
+  "d": "The coordinated activities to direct and control an organization with regard to risk."
+ },
+ {
+  "ch": 5,
+  "p": 43,
+  "term": "Risk assessment",
+  "d": "The overall process of risk identification, risk analysis, and risk evaluation."
+ },
+ {
+  "ch": 5,
+  "p": 43,
+  "term": "Risk identification",
+  "d": "The process of finding, recognizing, and describing risks that could affect the organization."
+ },
+ {
+  "ch": 5,
+  "p": 43,
+  "term": "Risk analysis",
+  "d": "The process of understanding the nature of risk and determining its level of risk."
+ },
+ {
+  "ch": 5,
+  "p": 43,
+  "term": "Risk evaluation",
+  "d": "The process of comparing risk analysis results with risk criteria to determine acceptability."
+ },
+ {
+  "ch": 5,
+  "p": 43,
+  "term": "Risk treatment",
+  "d": "The process of selecting and implementing measures to modify risk, such as mitigation or avoidance."
+ },
+ {
+  "ch": 5,
+  "p": 43,
+  "term": "Risk register",
+  "d": "A repository or database where all identified risks, their ratings, and mitigation plans are recorded."
  }
 ];
   S.passages = null;
