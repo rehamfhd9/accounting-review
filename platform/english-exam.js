@@ -1,4 +1,4 @@
-/* اختبار: اللغة الإنجليزية — الوحدات 1–3 */
+/* اختبار: اللغة الإنجليزية — الوحدات 1–3 (الترجمة من جداول الدكتور، والصح والخطأ من القطعة) */
 (function(S){
   S.chLabel = "الوحدة";
   S.chs = {
@@ -25,7 +25,7 @@
   "k": "t",
   "src": "tf",
   "type": "t",
-  "name": "صح وخطأ",
+  "name": "اقرأ القطعة وحدد الصواب والخطأ",
   "short": "صح وخطأ"
  },
  {
@@ -362,368 +362,193 @@
   S.tf = [
  {
   "ch": 1,
-  "p": 11,
   "q": "Governance is only necessary for large, publicly traded companies and has no role in smaller organizations.",
   "a": false,
   "ar": "الحوكمة ضرورية فقط للشركات الكبيرة المتداولة علنًا وليس لها دور في المنظمات الأصغر.",
-  "kw": "only · no role"
+  "kw": "only"
  },
  {
   "ch": 1,
-  "p": 11,
   "q": "The primary purpose of an internal audit is to find errors and punish employees.",
   "a": false,
-  "ar": "الغرض الأساسي من التدقيق الداخلي هو إيجاد الأخطاء ومعاقبة الموظفين."
+  "ar": "الغرض الأساسي من التدقيق الداخلي هو إيجاد الأخطاء ومعاقبة الموظفين.",
+  "kw": "The primary purpose"
  },
  {
-  "ch": 3,
-  "p": 11,
+  "ch": 1,
   "q": "A policy is a step-by-step description of how to complete a specific daily task.",
   "a": false,
-  "ar": "السياسة هي وصف خطوة بخطوة لكيفية إكمال مهمة يومية محددة."
+  "ar": "السياسة هي وصف خطوة بخطوة لكيفية إكمال مهمة يومية محددة.",
+  "kw": "A policy"
  },
  {
-  "ch": 2,
-  "p": 11,
+  "ch": 1,
   "q": "Management is responsible for establishing the overall direction, while the Board of directors manages daily operations.",
   "a": false,
-  "ar": "الإدارة مسؤولة عن تحديد الاتجاه العام، بينما يدير مجلس الإدارة العمليات اليومية."
+  "ar": "الإدارة مسؤولة عن تحديد الاتجاه العام، بينما يدير مجلس الإدارة العمليات اليومية.",
+  "kw": "Management"
  },
  {
   "ch": 1,
-  "p": 11,
   "q": "Responsibility and accountability are identical concepts and can be used interchangeably in governance.",
   "a": false,
-  "ar": "المسؤولية والمساءلة مفهومان متطابقان ويمكن استخدامهما بالتبادل في الحوكمة."
- },
- {
-  "ch": 1,
-  "p": 11,
-  "q": "Governance helps an organization work in a disorganized and irresponsible way.",
-  "a": false,
-  "ar": "الحوكمة تساعد المنظمة على العمل بطريقة غير منظمة وغير مسؤولة."
- },
- {
-  "ch": 1,
-  "p": 11,
-  "q": "The only purpose of an internal audit is to find mistakes in an organization.",
-  "a": false,
-  "ar": "الغرض الوحيد للتدقيق الداخلي هو إيجاد الأخطاء في المنظمة.",
-  "kw": "only"
- },
- {
-  "ch": 1,
-  "p": 11,
-  "q": "The reading passage states that the only purpose of an internal audit is to find mistakes.",
-  "a": false,
-  "ar": "يذكر نص القراءة أن الهدف الوحيد للتدقيق الداخلي هو إيجاد الأخطاء.",
-  "kw": "only"
- },
- {
-  "ch": 1,
-  "p": 11,
-  "q": "According to the passage, employees should avoid asking for guidance when they are uncertain.",
-  "a": false,
-  "ar": "وفقًا للنص، يجب على الموظفين تجنب طلب الإرشاد عندما يكونون غير متأكدين.",
-  "kw": "avoid"
- },
- {
-  "ch": 1,
-  "p": 11,
-  "q": "Internal audit only examines financial records and ignores risks or controls.",
-  "a": false,
-  "ar": "التدقيق الداخلي يفحص السجلات المالية فقط ويتجاهل المخاطر أو الضوابط.",
-  "kw": "only · ignores"
- },
- {
-  "ch": 1,
-  "p": 11,
-  "q": "Good governance helps an organization work in a disorganized and irresponsible way.",
-  "a": false,
-  "ar": "الحوكمة الجيدة تساعد المنظمة على العمل بطريقة غير منظمة وغير مسؤولة."
+  "ar": "المسؤولية والمساءلة مفهومان متطابقان ويمكن استخدامهما بالتبادل في الحوكمة.",
+  "kw": "Responsibility and accountability"
  },
  {
   "ch": 2,
-  "p": 11,
   "q": "Delegation means that a manager passes a task and all of their ultimate accountability to another employee.",
   "a": false,
-  "ar": "التفويض يعني أن المدير ينقل المهمة وكل مساءلته النهائية إلى موظف آخر."
+  "ar": "التفويض يعني أن المدير ينقل المهمة وكل مساءلته النهائية إلى موظف آخر.",
+  "kw": "Delegation"
  },
  {
   "ch": 2,
-  "p": 11,
   "q": "The board of directors is responsible for the daily operations and administrative work of a company.",
   "a": false,
-  "ar": "مجلس الإدارة مسؤول عن العمليات اليومية والعمل الإداري للشركة."
+  "ar": "مجلس الإدارة مسؤول عن العمليات اليومية والعمل الإداري للشركة.",
+  "kw": "The board of directors"
  },
  {
   "ch": 2,
-  "p": 11,
   "q": "Teamwork is only useful in small organizations with no formal departments.",
   "a": false,
   "ar": "العمل الجماعي مفيد فقط في المنظمات الصغيرة التي ليس لديها أقسام رسمية.",
-  "kw": "only"
+  "kw": "Teamwork، only"
  },
  {
   "ch": 2,
-  "p": 11,
   "q": "Delegation of authority should always be done verbally without any formal documentation.",
   "a": false,
-  "ar": "يجب أن يتم تفويض السلطة دائمًا شفهيًا دون أي توثيق رسمي.",
-  "kw": "always · verbally"
- },
- {
-  "ch": 2,
-  "p": 11,
-  "q": "The board of directors is responsible for managing the daily operational activities of all departments.",
-  "a": false,
-  "ar": "مجلس الإدارة مسؤول عن إدارة الأنشطة التشغيلية اليومية لجميع الأقسام."
- },
- {
-  "ch": 2,
-  "p": 11,
-  "q": "Delegation means the manager is no longer responsible for checking the delegated work.",
-  "a": false,
-  "ar": "التفويض يعني أن المدير لم يعد مسؤولًا عن مراجعة العمل المفوَّض."
+  "ar": "يجب أن يتم تفويض السلطة دائمًا شفهيًا دون أي توثيق رسمي."
  },
  {
   "ch": 3,
-  "p": 11,
-  "q": "A procedure explains the general rules and high-level positions of an organization.",
-  "a": false,
-  "ar": "الإجراء يشرح القواعد العامة والمواقف رفيعة المستوى للمنظمة."
- },
- {
-  "ch": 3,
-  "p": 11,
-  "q": "Approved documents can be implemented before receiving formal approval.",
-  "a": false,
-  "ar": "يمكن تنفيذ الوثائق المعتمدة قبل الحصول على الموافقة الرسمية.",
-  "kw": "before"
- },
- {
-  "ch": 3,
-  "p": 11,
-  "q": "Exceptions to policies do not need to be authorized or recorded.",
-  "a": false,
-  "ar": "استثناءات السياسات لا تحتاج إلى تصريح أو تسجيل."
- },
- {
-  "ch": 3,
-  "p": 12,
   "q": "Regulations are optional suggestions made by external industry experts that an organization can ignore.",
   "a": false,
   "ar": "اللوائح اقتراحات اختيارية من خبراء خارجيين يمكن للمنظمة تجاهلها.",
-  "kw": "optional · ignore"
+  "kw": "Regulations"
  },
  {
   "ch": 3,
-  "p": 12,
   "q": "A document's version number and effective date are unnecessary if the document has a clear title.",
   "a": false,
   "ar": "رقم إصدار الوثيقة وتاريخ سريانها غير ضروريين إذا كان للوثيقة عنوان واضح.",
-  "kw": "unnecessary"
+  "kw": "A document's"
  },
  {
   "ch": 3,
-  "p": 12,
   "q": "A guideline is a mandatory rule that must be followed under all circumstances.",
   "a": false,
-  "ar": "الدليل الإرشادي قاعدة إلزامية يجب اتباعها في جميع الظروف."
+  "ar": "الدليل الإرشادي قاعدة إلزامية يجب اتباعها في جميع الظروف.",
+  "kw": "A guideline"
  },
  {
   "ch": 3,
-  "p": 12,
   "q": "Compliance means choosing which regulations to follow based on convenience.",
   "a": false,
-  "ar": "الامتثال يعني اختيار اللوائح التي تتبعها حسب الملاءمة."
+  "ar": "الامتثال يعني اختيار اللوائح التي تتبعها حسب الملاءمة.",
+  "kw": "Compliance"
  },
  {
   "ch": 3,
-  "p": 12,
   "q": "Implementation of a policy should begin before formal management approval is received.",
   "a": false,
   "ar": "يجب أن يبدأ تنفيذ السياسة قبل الحصول على موافقة الإدارة الرسمية.",
-  "kw": "before"
+  "kw": "Implementation"
  },
  {
   "ch": 1,
-  "p": 13,
   "q": "Accountability means an individual or department is required to explain and accept responsibility for their decisions.",
   "a": true,
   "ar": "المساءلة تعني أن الفرد أو القسم ملزم بتوضيح قراراته وقبول مسؤوليتها."
  },
  {
   "ch": 1,
-  "p": 13,
   "q": "Transparency refers to sharing information clearly, honestly, and openly with all stakeholders.",
   "a": true,
   "ar": "الشفافية تشير إلى مشاركة المعلومات بوضوح وصدق وبصراحة مع جميع أصحاب المصلحة."
  },
  {
   "ch": 1,
-  "p": 13,
   "q": "An internal auditor must maintain independence and objectivity when performing audits.",
   "a": true,
   "ar": "يجب على المدقق الداخلي المحافظة على الاستقلالية والموضوعية عند تنفيذ التدقيق."
  },
  {
   "ch": 1,
-  "p": 13,
   "q": "Controls are mechanisms implemented to manage risks and help the organization achieve its objectives.",
   "a": true,
   "ar": "الضوابط هي آليات تُطبق لإدارة المخاطر ومساعدة المنظمة على تحقيق أهدافها."
  },
  {
   "ch": 1,
-  "p": 13,
   "q": "A stakeholder is any person or group that has an interest in or is affected by an organization's activities.",
   "a": true,
   "ar": "صاحب المصلحة هو أي شخص أو مجموعة لها مصلحة في أنشطة المنظمة أو تتأثر بها."
  },
  {
-  "ch": 1,
-  "p": 13,
-  "q": "Governance explains who makes decisions and who is responsible for different tasks.",
-  "a": true,
-  "ar": "الحوكمة توضح من يتخذ القرارات ومن المسؤول عن المهام المختلفة."
- },
- {
-  "ch": 1,
-  "p": 13,
-  "q": "Good governance includes responsibility, accountability, transparency, and compliance.",
-  "a": true,
-  "ar": "الحوكمة الجيدة تتضمن المسؤولية والمساءلة والشفافية والامتثال."
- },
- {
-  "ch": 1,
-  "p": 13,
-  "q": "Internal audit examines work, controls, documents, and risks.",
-  "a": true,
-  "ar": "التدقيق الداخلي يفحص العمل والضوابط والوثائق والمخاطر."
- },
- {
-  "ch": 1,
-  "p": 13,
-  "q": "Managers and auditors should review information fairly and protect confidential documents.",
-  "a": true,
-  "ar": "يجب على المديرين والمدققين مراجعة المعلومات بعدالة وحماية المستندات السرية."
- },
- {
-  "ch": 1,
-  "p": 13,
-  "q": "Following approved policies and procedures helps the organization achieve its objectives.",
-  "a": true,
-  "ar": "اتباع السياسات والإجراءات المعتمدة يساعد المنظمة على تحقيق أهدافها."
- },
- {
   "ch": 2,
-  "p": 13,
   "q": "Organizational structure defines the departments, positions, and reporting lines in a company.",
   "a": true,
   "ar": "الهيكل التنظيمي يحدد الأقسام والمناصب وخطوط التبعية في الشركة."
  },
  {
   "ch": 2,
-  "p": 13,
   "q": "A committee is a formal group of people appointed to perform a specific function or make decisions.",
   "a": true,
   "ar": "اللجنة مجموعة رسمية من الأشخاص يتم تعيينهم لأداء وظيفة محددة أو اتخاذ القرارات."
  },
  {
   "ch": 2,
-  "p": 13,
   "q": "Authority is the legal or official power to make decisions and enforce compliance.",
   "a": true,
   "ar": "السلطة هي القوة القانونية أو الرسمية لاتخاذ القرارات وفرض الامتثال."
  },
  {
   "ch": 2,
-  "p": 13,
   "q": "A supervisor is an employee who oversees the work of others and provides guidance.",
   "a": true,
   "ar": "المشرف موظف يشرف على عمل الآخرين ويقدم التوجيه."
  },
  {
   "ch": 2,
-  "p": 14,
   "q": "Coordination involves aligning activities across different departments to ensure smooth operations.",
   "a": true,
   "ar": "التنسيق يتضمن مواءمة الأنشطة عبر الأقسام المختلفة لضمان عمليات سلسة."
  },
  {
   "ch": 2,
-  "p": 14,
   "q": "Clear reporting lines help employees understand who they report to and who oversees their work.",
   "a": true,
   "ar": "خطوط التبعية الواضحة تساعد الموظفين على فهم لمن يرفعون تقاريرهم ومن يشرف على عملهم."
  },
  {
-  "ch": 2,
-  "p": 14,
-  "q": "A clear organizational structure shows departments, positions, reporting lines, and responsibilities.",
-  "a": true,
-  "ar": "الهيكل التنظيمي الواضح يظهر الأقسام والمناصب وخطوط التبعية والمسؤوليات."
- },
- {
-  "ch": 2,
-  "p": 14,
-  "q": "Employees should understand their roles and communicate effectively with their supervisors.",
-  "a": true,
-  "ar": "يجب على الموظفين فهم أدوارهم والتواصل بفعالية مع مشرفيهم."
- },
- {
-  "ch": 2,
-  "p": 14,
-  "q": "Managers are responsible for planning and controlling departmental work.",
-  "a": true,
-  "ar": "المديرون مسؤولون عن التخطيط والرقابة على عمل أقسامهم."
- },
- {
   "ch": 3,
-  "p": 14,
-  "q": "Regulations may come from external government authorities.",
-  "a": true,
-  "ar": "قد تأتي اللوائح من جهات حكومية خارجية."
- },
- {
-  "ch": 3,
-  "p": 14,
-  "q": "Each approved document should display its version number and effective date.",
-  "a": true,
-  "ar": "يجب أن تعرض كل وثيقة معتمدة رقم الإصدار وتاريخ السريان."
- },
- {
-  "ch": 3,
-  "p": 14,
   "q": "A policy explains 'why' and 'what' an organization does, while a procedure explains 'how' to do it.",
   "a": true,
   "ar": "السياسة تشرح «لماذا» و«ماذا» تفعل المنظمة، بينما الإجراء يشرح «كيف» تفعله."
  },
  {
   "ch": 3,
-  "p": 14,
   "q": "All corporate policies must be formally approved before they can be implemented.",
   "a": true,
   "ar": "يجب اعتماد جميع سياسات الشركة رسميًا قبل تنفيذها."
  },
  {
   "ch": 3,
-  "p": 14,
   "q": "Exceptions to policies should be authorized, documented, and recorded.",
   "a": true,
   "ar": "يجب التصريح باستثناءات السياسات وتوثيقها وتسجيلها."
  },
  {
   "ch": 3,
-  "p": 14,
   "q": "Reviewing and updating policies regularly helps ensure they remain relevant and compliant.",
   "a": true,
   "ar": "مراجعة وتحديث السياسات بانتظام يساعد على ضمان بقائها ملائمة ومتوافقة."
  },
  {
   "ch": 3,
-  "p": 14,
   "q": "Standard Operating Procedures (SOPs) help organizations maintain consistency in their operations.",
   "a": true,
   "ar": "إجراءات التشغيل القياسية تساعد المنظمات على الحفاظ على الثبات في عملياتها."
@@ -732,303 +557,321 @@
   S.tr = [
  {
   "ch": 1,
-  "p": 16,
+  "p": 5,
   "term": "Governance",
   "d": "الحوكمة"
  },
  {
   "ch": 1,
-  "p": 16,
+  "p": 5,
   "term": "Organization",
-  "d": "المنظمة / المؤسسة"
+  "d": "المؤسسة / المنظمة"
  },
  {
   "ch": 1,
-  "p": 16,
+  "p": 5,
   "term": "Internal audit",
   "d": "التدقيق الداخلي"
  },
  {
   "ch": 1,
-  "p": 16,
+  "p": 5,
   "term": "Internal auditor",
   "d": "المدقق الداخلي"
  },
  {
   "ch": 1,
-  "p": 16,
+  "p": 5,
   "term": "Management",
   "d": "الإدارة"
  },
  {
   "ch": 1,
-  "p": 16,
+  "p": 5,
   "term": "Board of directors",
   "d": "مجلس الإدارة"
  },
  {
   "ch": 1,
-  "p": 16,
+  "p": 5,
   "term": "Responsibility",
   "d": "المسؤولية"
  },
  {
   "ch": 1,
-  "p": 16,
+  "p": 5,
   "term": "Accountability",
   "d": "المساءلة"
  },
  {
   "ch": 1,
-  "p": 16,
+  "p": 5,
   "term": "Transparency",
   "d": "الشفافية"
  },
  {
   "ch": 1,
-  "p": 16,
+  "p": 5,
   "term": "Policy",
   "d": "السياسة"
  },
  {
   "ch": 1,
-  "p": 16,
+  "p": 5,
   "term": "Procedure",
   "d": "الإجراء"
  },
  {
   "ch": 1,
-  "p": 16,
+  "p": 5,
   "term": "Control",
-  "d": "الرقابة / الضابط الرقابي"
+  "d": "الضابط الرقابي / الرقابة"
  },
  {
   "ch": 1,
-  "p": 16,
+  "p": 5,
   "term": "Risk",
-  "d": "الخطر / المخاطرة"
+  "d": "المخاطرة / الخطر"
  },
  {
   "ch": 1,
-  "p": 16,
+  "p": 5,
   "term": "Compliance",
   "d": "الامتثال"
  },
  {
   "ch": 1,
-  "p": 16,
+  "p": 5,
   "term": "Objective",
   "d": "الهدف"
  },
  {
   "ch": 1,
-  "p": 16,
+  "p": 5,
   "term": "Resource",
-  "d": "المورد / الموارد"
+  "d": "الموارد / المورد"
  },
  {
   "ch": 1,
-  "p": 16,
+  "p": 5,
   "term": "Report",
   "d": "التقرير"
  },
  {
   "ch": 1,
-  "p": 16,
+  "p": 5,
   "term": "Evidence",
-  "d": "الدليل / الإثبات"
+  "d": "الإثبات / الدليل"
  },
  {
   "ch": 1,
-  "p": 16,
+  "p": 5,
   "term": "Stakeholder",
-  "d": "صاحب مصلحة / أصحاب المصلحة"
+  "d": "أصحاب المصلحة / صاحب مصلحة"
  },
  {
   "ch": 1,
-  "p": 16,
+  "p": 5,
   "term": "Improvement",
-  "d": "التحسين / التطوير"
+  "d": "التطوير / التحسين"
  },
  {
   "ch": 2,
-  "p": 16,
+  "p": 14,
   "term": "Organizational structure",
   "d": "الهيكل التنظيمي"
  },
  {
   "ch": 2,
-  "p": 16,
+  "p": 14,
   "term": "Department",
-  "d": "القسم / الإدارة"
+  "d": "الإدارة / القسم"
  },
  {
   "ch": 2,
-  "p": 16,
+  "p": 14,
   "term": "Role",
   "d": "الدور"
  },
  {
   "ch": 2,
-  "p": 16,
+  "p": 14,
   "term": "Position",
-  "d": "المنصب / الوظيفة"
+  "d": "الوظيفة / المنصب"
  },
  {
   "ch": 2,
-  "p": 16,
+  "p": 14,
   "term": "Authority",
-  "d": "السلطة / الصلاحية"
+  "d": "الصلاحية / السلطة"
  },
  {
   "ch": 2,
-  "p": 16,
+  "p": 14,
   "term": "Decision",
   "d": "القرار"
  },
  {
   "ch": 2,
-  "p": 16,
+  "p": 14,
   "term": "Leadership",
   "d": "القيادة"
  },
  {
   "ch": 2,
-  "p": 16,
+  "p": 14,
   "term": "Supervisor",
   "d": "المشرف"
  },
  {
   "ch": 2,
-  "p": 16,
+  "p": 14,
   "term": "Manager",
   "d": "المدير"
  },
  {
   "ch": 2,
-  "p": 16,
+  "p": 14,
   "term": "Employee",
   "d": "الموظف"
  },
  {
   "ch": 2,
-  "p": 16,
+  "p": 14,
   "term": "Committee",
   "d": "اللجنة"
  },
  {
   "ch": 2,
-  "p": 16,
+  "p": 14,
   "term": "Reporting line",
-  "d": "خط التبعية (خطوط التبعية)"
+  "d": "خط تقديم التقارير / خط الإبلاغ"
  },
  {
   "ch": 2,
-  "p": 16,
+  "p": 14,
   "term": "Delegation",
   "d": "التفويض"
  },
  {
   "ch": 2,
-  "p": 16,
+  "p": 14,
   "term": "Coordination",
   "d": "التنسيق"
  },
  {
   "ch": 2,
-  "p": 16,
+  "p": 14,
   "term": "Communication",
-  "d": "الاتصال / التواصل"
+  "d": "التواصل / الاتصال"
  },
  {
   "ch": 2,
-  "p": 16,
+  "p": 14,
   "term": "Teamwork",
   "d": "العمل الجماعي"
  },
  {
   "ch": 3,
-  "p": 16,
+  "p": 23,
   "term": "Regulation",
-  "d": "اللائحة / اللوائح التنظيمية"
+  "d": "اللوائح التنظيمية / اللائحة"
  },
  {
   "ch": 3,
-  "p": 16,
+  "p": 23,
   "term": "Rule",
   "d": "القاعدة"
  },
  {
   "ch": 3,
-  "p": 16,
+  "p": 23,
   "term": "Guideline",
-  "d": "الدليل الإرشادي / الإرشادات"
+  "d": "الإرشادات / الدليل الإرشادي"
  },
  {
   "ch": 3,
-  "p": 16,
+  "p": 23,
   "term": "Instruction",
   "d": "التعليمات"
  },
  {
   "ch": 3,
-  "p": 16,
+  "p": 23,
   "term": "Standard",
   "d": "المعيار"
  },
  {
   "ch": 3,
-  "p": 16,
+  "p": 23,
   "term": "Requirement",
-  "d": "المتطلب / المتطلبات"
+  "d": "المتطلبات / المتطلب"
  },
  {
   "ch": 3,
-  "p": 16,
+  "p": 23,
   "term": "Approval",
-  "d": "الموافقة / الاعتماد"
+  "d": "الاعتماد / الموافقة"
  },
  {
   "ch": 3,
-  "p": 16,
+  "p": 23,
+  "term": "Authorization",
+  "d": "الترخيص / التفويض"
+ },
+ {
+  "ch": 3,
+  "p": 23,
+  "term": "Implementation",
+  "d": "التنفيذ / التطبيق"
+ },
+ {
+  "ch": 3,
+  "p": 23,
+  "term": "Review",
+  "d": "المراجعة"
+ },
+ {
+  "ch": 3,
+  "p": 23,
   "term": "Update",
   "d": "التحديث"
  },
  {
   "ch": 3,
-  "p": 16,
+  "p": 23,
   "term": "Revision",
-  "d": "التنقيح / التعديل"
+  "d": "التعديل / التنقيح"
  },
  {
   "ch": 3,
-  "p": 16,
+  "p": 23,
   "term": "Exception",
   "d": "الاستثناء"
  },
  {
   "ch": 3,
-  "p": 16,
+  "p": 23,
   "term": "Record",
   "d": "السجل"
  },
  {
   "ch": 3,
-  "p": 16,
+  "p": 23,
   "term": "Document",
-  "d": "المستند / الوثيقة"
+  "d": "الوثيقة / المستند"
  },
  {
   "ch": 3,
-  "p": 16,
+  "p": 23,
   "term": "Version",
-  "d": "النسخة / الإصدار"
+  "d": "الإصدار / النسخة"
  },
  {
   "ch": 3,
-  "p": 16,
+  "p": 23,
   "term": "Effective date",
-  "d": "تاريخ النفاذ / تاريخ السريان"
+  "d": "تاريخ السريان / تاريخ النفاذ"
  }
 ];
   S.mt = [
