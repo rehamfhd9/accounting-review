@@ -130,8 +130,8 @@ footer{margin-top:28px;padding-top:12px;border-top:1px solid var(--line);color:v
 [data-theme="dark"][data-s="english"],[data-theme="dark"] [data-s="english"]{--s:#E2B3A0;--st:#33261F}
 [data-s="legal"]{--b1:#A48352;--b:#8A6B3F;--b2:#5C4626;--s:#7A5D32;--st:#F5EFE3}
 [data-theme="dark"][data-s="legal"],[data-theme="dark"] [data-s="legal"]{--s:#D9C08F;--st:#302A1F}
-[data-s="risk"]{--b1:#5E8A82;--b:#4A7169;--b2:#2F4B46;--s:#436A62;--st:#E9F1EF}
-[data-theme="dark"][data-s="risk"],[data-theme="dark"] [data-s="risk"]{--s:#A7CFC6;--st:#1F2C29}
+[data-s="risk"],[data-s="riskbank"]{--b1:#5E8A82;--b:#4A7169;--b2:#2F4B46;--s:#436A62;--st:#E9F1EF}
+[data-theme="dark"][data-s="risk"],[data-theme="dark"] [data-s="risk"],[data-theme="dark"][data-s="riskbank"],[data-theme="dark"] [data-s="riskbank"]{--s:#A7CFC6;--st:#1F2C29}
 [data-s="acc"]{--b1:#7E6A93;--b:#68577D;--b2:#433753;--s:#65547A;--st:#F0ECF4}
 [data-theme="dark"][data-s="acc"],[data-theme="dark"] [data-s="acc"]{--s:#C7B8DC;--st:#2A2532}
 [data-s="assurance"]{--b1:#758A5C;--b:#5E7148;--b2:#3C4A2D;--s:#586B43;--st:#EEF2E8}
@@ -166,6 +166,20 @@ html.bw .cover{padding-bottom:24px}html.bw .cover::after{display:none}
 .ifb.ix{border-color:color-mix(in srgb,var(--bad) 45%,transparent);background:color-mix(in srgb,var(--bad) 8%,var(--surface))}
 .ifb b{display:block;margin-bottom:2px}.ifb.iy b{color:var(--ok)}.ifb.ix b{color:var(--bad)}
 .ifb p{margin:3px 0 0}
+.wlbl{display:block;margin:12px 0 6px;font-weight:700;font-size:14px}
+.wta{width:100%;box-sizing:border-box;min-height:220px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px;line-height:1.9;resize:vertical}
+.wta:focus{outline:2px solid var(--t1);outline-offset:1px}
+.wtxt{white-space:pre-wrap;padding:10px 12px;border:1px dashed var(--line);border-radius:10px;font-size:14.5px;line-height:1.9;max-height:260px;overflow:auto}
+.wck{display:grid;gap:6px;margin-top:6px}
+.wit{display:flex;gap:8px;align-items:flex-start;text-align:right;width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;line-height:1.7;cursor:pointer;min-height:44px}
+.wit .wmk{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--muted);font-weight:800;font-size:13px;margin-top:2px}
+.wit.on{border-color:#3F7D5C;background:rgba(63,125,92,.09)}.wit.on .wmk{background:#3F7D5C;border-color:#3F7D5C;color:#fff}
+.cbank{margin:8px 0 10px;padding:10px;border:1px dashed var(--line);border-radius:10px;font-size:13.5px;line-height:2;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cterm{display:inline-block;padding:2px 9px;border-radius:8px;background:var(--st,rgba(0,0,0,.05));border:1px solid var(--line)}
+.cterm.used{opacity:.45;text-decoration:line-through}
+.crows{margin:0;padding:0 18px 0 0;display:grid;gap:10px}
+.crows li p{margin:0 0 6px;font-size:14.5px;line-height:1.8}
+.csel{width:100%;max-width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:16px}
 </style>
 </head>
 <body>
@@ -209,7 +223,7 @@ html.bw .cover{padding-bottom:24px}html.bw .cover::after{display:none}
 
   function fresh(){var ch={};if(D.chs)Object.keys(D.chs).forEach(function(k){ch[k]=true});if(D.parts){var pp={};PARTS.forEach(function(p){pp[p.k]=true});return{v:2,phase:'start',cfg:{preset:'all',parts:pp,ess:'all',short:false,ch:ch},paper:null,ans:{},cur:PARTS[0].k,warn:false,filter:'all'}}return D.plan?{v:2,phase:'start',cfg:{preset:'plan',parts:{d:false,e:true,m:true,t:true},ess:'plan',short:false,ch:ch},paper:null,ans:{},cur:'e',warn:false,filter:'all'}:{v:2,phase:'start',cfg:{preset:'all',parts:{d:true,e:true,m:true,t:true},ess:'all',short:false,ch:ch},paper:null,ans:{},cur:'d',warn:false,filter:'all'}}
   function save(){sv(KEY,S)}
-  function pool(k,cfg){var r=[];(BANK[k]||[]).forEach(function(q,i){if(k==='e'&&cfg.ess==='plan'&&!q.tag)return;if(D.chs&&cfg.ch&&q.ch!=null&&!cfg.ch[q.ch])return;r.push(i)});return r}
+  function pool(k,cfg){if(ty(k)==='c')return (BANK[k]||[]).length?[0]:[];if(ty(k)==='w')return (BANK[k]||[]).length?[0]:[];var r=[];(BANK[k]||[]).forEach(function(q,i){if(k==='e'&&cfg.ess==='plan'&&!q.tag)return;if(D.chs&&cfg.ch&&q.ch!=null&&!cfg.ch[q.ch])return;r.push(i)});return r}
   function counts(cfg){var c={};PARTS.forEach(function(p){var n=cfg.parts[p.k]?pool(p.k,cfg).length:0;c[p.k]=cfg.short?Math.min(n,SHORTN):n});return c}
 
   function buildQ(k,i){
@@ -222,6 +236,7 @@ html.bw .cover{padding-bottom:24px}html.bw .cover::after{display:none}
         opts=opts.concat(pick(pool2,q.items.length>5?3:2))}
       return{i:i,o:shuf(opts)}
     }
+    if(ty(k)==='c'){var all=BANK[k].map(function(_,j){return j});return{i:0,r:shuf(all.slice()),o:shuf(all.slice())}}
     if(ty(k)==='m')return{i:i,o:shuf(BANK[k][i].o.map(function(_,j){return j}))};
     return{i:i};
   }
@@ -234,15 +249,17 @@ html.bw .cover{padding-bottom:24px}html.bw .cover::after{display:none}
     });
     return P;
   }
-  function valid(k,it){var q=BANK[k]&&BANK[k][it.i];if(!q)return false;var T=ty(k);if(T==='e'&&(!it.o||it.o.some(function(o){return!o||typeof o.t!=='string'})))return false;if(T==='m'&&(!it.o||it.o.length!==q.o.length))return false;if(T==='d'&&(!it.o||it.o.some(function(j){return!BANK[k][j]})))return false;return true}
+  function valid(k,it){var q=BANK[k]&&BANK[k][it.i];if(!q)return false;var T=ty(k);if(T==='w')return true;if(T==='c')return!!(it.r&&it.o&&it.r.every(function(j){return BANK[k][j]})&&it.o.every(function(j){return BANK[k][j]}));if(T==='e'&&(!it.o||it.o.some(function(o){return!o||typeof o.t!=='string'})))return false;if(T==='m'&&(!it.o||it.o.length!==q.o.length))return false;if(T==='d'&&(!it.o||it.o.some(function(j){return!BANK[k][j]})))return false;return true}
   function clean(){if(!S.paper)return;PARTS.forEach(function(p){if(S.paper[p.k])S.paper[p.k]=S.paper[p.k].filter(function(it){return valid(p.k,it)})})}
   function hashBank(){var t=JSON.stringify(BANK),h=5381;for(var i=0;i<t.length;i++){h=((h<<5)+h+t.charCodeAt(i))|0}return(h>>>0).toString(36)+':'+t.length}
   function active(){return PARTS.filter(function(p){return S.paper&&S.paper[p.k]&&S.paper[p.k].length})}
   function K(k,i){return k+':'+i}
-  function isAns(k,i){var a=S.ans[K(k,i)];if(ty(k)==='e')return!!(a&&a.length);return a!==undefined&&a!==null}
+  function isAns(k,i){var a=S.ans[K(k,i)];if(ty(k)==='c'){var it0=S.paper&&S.paper[k]&&S.paper[k][0];return!!(a&&it0&&it0.r.every(function(j){return a[j]!=null}))}if(ty(k)==='w')return!!(a&&a.t!=null&&a.txt&&a.txt.trim().length>=10);if(ty(k)==='e')return!!(a&&a.length);return a!==undefined&&a!==null}
   function score(k,it){
     var a=S.ans[K(k,it.i)],q=BANK[k][it.i],T=ty(k);
     if(T==='d')return a===it.i?1:0;
+    if(T==='c'){if(!a)return 0;var ok=0;it.r.forEach(function(j){if(a[j]===j)ok++});return ok/it.r.length}
+    if(T==='w'){if(!a||a.t==null||!a.txt||!a.txt.trim())return 0;var W=BANK[k][a.t];if(!W)return 0;return Math.min(1,(a.chk||[]).length/W.model.length)}
     if(T==='e'){if(!a)return 0;var c=0;a.forEach(function(x){if(it.o[x].s===-1)c++});return Math.min(1,c/need(q))}
     return a===q.a?1:0;
   }
@@ -282,7 +299,20 @@ html.bw .cover{padding-bottom:24px}html.bw .cover::after{display:none}
     var i=it.i,q=BANK[k][i],key=K(k,i),a=S.ans[key];
     var h='<article class="q'+(isAns(k,i)?' done':'')+'" data-k="'+k+'" data-i="'+i+'"><div class="qh"><span class="no">'+n+'</span><p class="qt">';
     var T=ty(k),P=partOf(k)||{};
-    if(T==='d'){
+    if(T==='c'){
+      var B=BANK[k],aa=a||{},nd=0;it.r.forEach(function(j){if(aa[j]!=null)nd++});
+      h+=esc(P.verb||'صل كل عبارة بالمصطلح المناسب لها')+'<span class="qm">'+esc(meta(B[0],k))+'</span></p></div>';
+      h+='<div class="cbank"><b>المصطلحات:</b> '+it.o.map(function(j){var used=Object.keys(aa).some(function(r){return aa[r]===j});return'<span class="cterm'+(used?' used':'')+'">'+esc(dD(B[j]))+'</span>'}).join('')+'</div><ol class="crows">';
+      it.r.forEach(function(j,n){h+='<li><p dir="auto">'+esc(dT(B[j]))+'</p><select class="csel" data-a="csel" data-v="'+j+'" aria-label="المصطلح المناسب للعبارة '+(n+1)+'"><option value="">— اختر المصطلح —</option>'+it.o.map(function(x){return'<option value="'+x+'"'+(aa[j]===x?' selected':'')+'>'+esc(dD(B[x]))+'</option>'}).join('')+'</select></li>'});
+      h+='</ol><p class="cnt" data-cc>وصلت '+nd+' من '+it.r.length+'</p>';
+    }else if(T==='w'){
+      var B=BANK[k],ch=a&&a.t!=null?a.t:null;
+      h+=esc(P.verb||'اكتب مقالًا علميًا منظمًا في موضوع واحد فقط من الموضوعات الآتية:')+'</p></div><div class="opts">';
+      B.forEach(function(W,j){h+='<button class="opt" data-a="wpick" data-v="'+j+'" aria-pressed="'+(ch===j)+'">'+esc(W.q)+'</button>'});
+      h+='</div>';
+      if(ch!=null){h+='<label class="wlbl" for="wt-'+k+'">مقالك عن «'+esc(B[ch].q)+'»</label><textarea id="wt-'+k+'" class="wta" data-a="wtxt" dir="rtl" rows="10" placeholder="اكتب المقال هنا: مقدمة، ثم العناصر، ثم خاتمة…">'+esc(a.txt||'')+'</textarea><p class="cnt" data-wc>عدد الكلمات: '+wc(a.txt)+'</p><p class="hint" style="margin:4px 0 0">بعد «إنهاء وتصحيح» تطلع لك عناصر الإجابة النموذجية وتقيّمين مقالك عليها.</p>'}
+      else h+='<p class="cnt">اختر الموضوع أولًا، وبعدها يطلع لك مكان الكتابة.</p>';
+    }else if(T==='d'){
       h+=esc(P.verb||'عرّف')+': «<bdi dir="auto">'+esc(dT(q))+'</bdi>»<span class="qm">'+esc(meta(q,k))+'</span></p></div><div class="opts">';
       var dn=(a!==undefined&&a!==null);
       it.o.forEach(function(j){h+='<button class="opt'+(dn&&j===i?' iok':'')+(dn&&j===a&&j!==i?' ibad':'')+'" dir="auto" data-a="pick" data-v="'+j+'" aria-pressed="'+(a===j)+'"'+(dn?' disabled':'')+'>'+esc(dD(BANK[k][j]))+'</button>'});
@@ -308,6 +338,9 @@ html.bw .cover{padding-bottom:24px}html.bw .cover::after{display:none}
     }
     return h+'</article>';
   }
+  function wc(s){return (s||'').trim().split(/\s+/).filter(Boolean).length}
+  function nrm(s){return (s||'').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')}
+  function autoChk(W,txt){var T=nrm(txt),r=[];W.model.forEach(function(m,j){var ks=m.k||[];if(ks.some(function(x){return T.indexOf(nrm(x))>=0}))r.push(j)});return r}
   function stats(){var tot=0,done=0;active().forEach(function(p){S.paper[p.k].forEach(function(it){tot++;if(isAns(p.k,it.i))done++})});return{tot:tot,done:done}}
   function renderPaper(){
     var A=active();if(!A.length){S.phase='start';save();return renderStart()}
@@ -325,7 +358,9 @@ html.bw .cover{padding-bottom:24px}html.bw .cover::after{display:none}
   }
 
   /* ===== النتيجة ===== */
+  function recalc(){var A=active(),tot=0,sum=0,per={};A.forEach(function(p){var s=0;S.paper[p.k].forEach(function(it){s+=score(p.k,it)});per[p.k]=s/S.paper[p.k].length;sum+=s;tot+=S.paper[p.k].length});var pc=Math.round(sum/tot*100);S.result={p:pc,per:per};var hist=ld(HKEY);if(Array.isArray(hist)&&hist.length){hist[hist.length-1].p=pc;sv(HKEY,hist)}save()}
   function finish(){
+    active().forEach(function(p){if(ty(p.k)!=='w')return;S.paper[p.k].forEach(function(it){var wa=S.ans[K(p.k,it.i)];if(wa&&wa.t!=null&&BANK[p.k][wa.t])wa.chk=autoChk(BANK[p.k][wa.t],wa.txt)})});
     var A=active(),tot=0,sum=0,per={};
     A.forEach(function(p){var s=0;S.paper[p.k].forEach(function(it){s+=score(p.k,it)});per[p.k]=s/S.paper[p.k].length;sum+=s;tot+=S.paper[p.k].length});
     var pc=Math.round(sum/tot*100);S.phase='done';S.result={p:pc,per:per};S.warn=false;S.filter='all';
@@ -337,7 +372,18 @@ html.bw .cover{padding-bottom:24px}html.bw .cover::after{display:none}
     if(S.filter==='wrong'&&sc>=1)return'';
     var h='<div class="rv '+cls+'"><span class="tag '+cls+'">'+tg+'</span> <small style="color:var(--muted)">'+esc(partOf(k).short)+' · '+esc(meta(q,k))+'</small>';
     var T=ty(k),OF=(partOf(k)||{}).of||'تعريف';
-    if(T==='d'){h+='<p><b>«<bdi dir="auto">'+esc(dT(q))+'</bdi>»</b></p>'+(a!==undefined&&a!==i?'<p class="y">إجابتك: <bdi dir="auto">'+esc(dD(BANK[k][a]))+'</bdi> <small>(هذا '+OF+' «<bdi dir="auto">'+esc(dT(BANK[k][a]))+'</bdi>»)</small></p>':a===undefined?'<p class="y">بدون إجابة</p>':'')+'<p class="r" dir="auto">'+esc(dD(q))+'</p>'}
+    if(T==='c'){var B=BANK[k],aa=a||{},ok=0;it.r.forEach(function(j){if(aa[j]===j)ok++});
+      h+='<p><b>صل كل عبارة بالمصطلح المناسب</b> <small>('+ok+' من '+it.r.length+')</small></p><ul>';
+      it.r.forEach(function(j){var g=aa[j]===j;if(S.filter==='wrong'&&g)return;h+='<li class="'+(g?'ok':'miss')+'">'+(g?'✓ ':'✗ ')+esc(dT(B[j]))+'<br><small>'+(g?'':'إجابتك: '+(aa[j]!=null?esc(dD(B[aa[j]])):'بدون إجابة')+' · ')+'الصحيح: <b>'+esc(dD(B[j]))+'</b></small></li>'});
+      h+='</ul>';
+    }
+    else if(T==='w'){var W=a&&a.t!=null?BANK[k][a.t]:null;
+      if(!W){h+='<p class="y">ما انكتب مقال.</p>'}else{var ck=a.chk||[];
+        h+='<p><b>'+esc(W.q)+'</b> <small>('+ck.length+' من '+W.model.length+' عناصر)</small></p><div class="wtxt">'+esc(a.txt||'')+'</div><p class="lbl" style="margin-top:10px">عناصر الإجابة النموذجية — قيّمي مقالك: اضغطي على كل عنصر ذكرتيه</p><div class="wck" data-k="'+k+'">';
+        W.model.forEach(function(m,j){var on=ck.indexOf(j)>=0;h+='<button class="wit'+(on?' on':'')+'" data-a="wchk" data-v="'+j+'" aria-pressed="'+on+'"><span class="wmk">'+(on?'✓':'○')+'</span><span><b>'+esc(m.h)+'</b>'+(m.t?': '+esc(m.t):'')+'</span></button>'});
+        h+='</div><p class="fx">التقييم المبدئي تلقائي حسب الكلمات المفتاحية؛ عدّليه بنفسك بالضغط على العناصر.</p>'}
+    }
+    else if(T==='d'){h+='<p><b>«<bdi dir="auto">'+esc(dT(q))+'</bdi>»</b></p>'+(a!==undefined&&a!==i?'<p class="y">إجابتك: <bdi dir="auto">'+esc(dD(BANK[k][a]))+'</bdi> <small>(هذا '+OF+' «<bdi dir="auto">'+esc(dT(BANK[k][a]))+'</bdi>»)</small></p>':a===undefined?'<p class="y">بدون إجابة</p>':'')+'<p class="r" dir="auto">'+esc(dD(q))+'</p>'}
     else if(T==='m'){h+='<p dir="auto"><b>'+esc(q.q)+'</b></p>'+(a!==q.a?'<p class="y">إجابتك: <bdi dir="auto">'+(a===undefined?'بدون إجابة':esc(q.o[a]))+'</bdi></p>':'')+'<p class="r">الصحيح: <bdi dir="auto">'+esc(q.o[q.a])+'</bdi></p>'+(q.ar?'<p class="fx">الترجمة: '+esc(q.ar)+'</p>':'')}
     else if(T==='t'){h+='<p dir="auto"><b>'+esc(q.q)+'</b></p><p class="'+(a===q.a?'r':'y')+'">إجابتك: '+(a===undefined?'بدون إجابة':a?'صح':'خطأ')+' · الصحيح: <b>'+(q.a?'صح':'خطأ')+'</b></p>'+(q.fix?'<p class="fx">التصحيح: '+esc(q.fix)+'</p>':'')+(q.kw?'<p class="fx">الكلمة المفتاحية: <b dir="ltr">'+esc(q.kw)+'</b></p>':'')+(q.ar?'<p class="fx">الترجمة: '+esc(q.ar)+'</p>':'')}
     else{
@@ -376,14 +422,18 @@ html.bw .cover{padding-bottom:24px}html.bw .cover::after{display:none}
       if(!any)return;S.paper=makePaper(c,only);S.ans={};S.phase='paused';S.cur=active()[0].k;save();renderPaper();return scrollTo(0,0)}
     if(a==='gofirst'){var f=null;active().forEach(function(p){if(f)return;S.paper[p.k].forEach(function(it){if(!f&&!isAns(p.k,it.i))f=[p.k,it.i]})});if(f){S.cur=f[0];S.warn=false;renderPaper();var el=app.querySelector('.q[data-k="'+f[0]+'"][data-i="'+f[1]+'"]');if(el)el.scrollIntoView({block:'center'})}return}
     if(a==='force'){return finish()}
+    if(a==='wchk'){var wk=b.closest('.wck').dataset.k,wa=S.ans[K(wk,0)];if(!wa)return;var cc=(wa.chk||[]).slice(),jj=+v,pp=cc.indexOf(jj);if(pp>=0)cc.splice(pp,1);else cc.push(jj);wa.chk=cc;recalc();var yy=scrollY;renderResult();scrollTo(0,yy);return}
     var art=b.closest('.q');if(!art)return;var k=art.dataset.k,i=+art.dataset.i,key=K(k,i);
     if((a==='pick'||a==='tf')&&S.ans[key]!==undefined&&S.ans[key]!==null)return;
+    if(a==='wpick'){var cur=S.ans[key]||{};S.ans[key]={t:+v,txt:cur.t===+v?(cur.txt||''):(cur.txt||''),chk:[]};save();var y0=scrollY;renderPaper();scrollTo(0,y0);var ta=app.querySelector('.wta');if(ta)ta.focus({preventScroll:true});return}
     if(a==='pick'){S.ans[key]=+v}
     else if(a==='tf'){S.ans[key]=v==='1'}
     else if(a==='pt'){var it=S.paper[k].filter(function(x){return x.i===i})[0],sel=(S.ans[key]||[]).slice(),j=+v,p=sel.indexOf(j);
       if(p>=0)sel.splice(p,1);else if(sel.length<need(BANK.e[i]))sel.push(j);S.ans[key]=sel}
     save();var y=scrollY;renderPaper();scrollTo(0,y);
   });
+  app.addEventListener('change',function(e){var sl=e.target;if(!sl.matches||!sl.matches('.csel'))return;var art=sl.closest('.q');if(!art)return;var k=art.dataset.k,key=K(k,+art.dataset.i),cur=S.ans[key]||{};if(sl.value==='')delete cur[sl.dataset.v];else cur[sl.dataset.v]=+sl.value;S.ans[key]=cur;save();var y=scrollY;renderPaper();scrollTo(0,y);var nx=app.querySelector('.csel[data-v="'+sl.dataset.v+'"]');if(nx)nx.focus({preventScroll:true})});
+  app.addEventListener('input',function(e){var ta=e.target;if(!ta.matches||!ta.matches('.wta'))return;var art=ta.closest('.q');if(!art)return;var key=K(art.dataset.k,+art.dataset.i),cur=S.ans[key]||{};cur.txt=ta.value;S.ans[key]=cur;var c=art.querySelector('[data-wc]');if(c)c.textContent='عدد الكلمات: '+wc(ta.value);art.classList.toggle('done',isAns(art.dataset.k,+art.dataset.i));clearTimeout(window.__wt);window.__wt=setTimeout(function(){save();var st=stats();$('dst').textContent='انحل '+st.done+' من '+st.tot;var tb=app.querySelector('.tab.on small');if(tb){var d=0,k=art.dataset.k;S.paper[k].forEach(function(it){if(isAns(k,it.i))d++});tb.textContent=d+'/'+S.paper[k].length}},400)});
   $('fin').onclick=function(){var st=stats();if(st.done<st.tot&&!S.warn){S.warn=true;save();renderPaper();return scrollTo(0,0)}finish()};
 
   function init(){
