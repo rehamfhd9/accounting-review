@@ -195,6 +195,7 @@ footer{border-color:var(--glb)}
 
   <main class="grid" id="grid"></main>
 
+  <div id="dgCard"></div>
   <footer><span>إعداد: رهام فهد الداود</span><span id="upd"></span></footer>
 </div>
 <div class="toast" id="toast"></div>
@@ -270,6 +271,7 @@ footer{border-color:var(--glb)}
 </script>
 
 <!-- إحصائيات الزيارات (GoatCounter: hawkama) -->
+<script src="daghta-card.js"></script><script>try{DaghtaCard.into(document.getElementById("dgCard"))}catch(e){}</script>
 <script>window.goatcounter={path:function(){var s='';try{s=(new URLSearchParams(location.search).get('s')||'').replace(/[^a-z0-9_-]/gi,'')}catch(e){}return '/home'+(s?'/'+s:'')}};document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href$=".pdf"]');if(a&&window.goatcounter&&window.goatcounter.count){try{window.goatcounter.count({path:'/pdf/'+a.getAttribute('href').split('/').pop(),title:'PDF',event:true})}catch(x){}}},true);</script>
 <script data-goatcounter="https://hawkama.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>

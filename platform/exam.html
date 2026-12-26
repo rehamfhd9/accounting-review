@@ -176,6 +176,7 @@ html.bw .cover{padding-bottom:24px}html.bw .cover::after{display:none}
   <footer>إعداد: رهام فهد الداود · <span id="src"></span></footer>
 </div>
 <div class="dock" id="dock" hidden><div class="in"><span class="st" id="dst"></span><button class="btn" id="fin">إنهاء وتصحيح</button></div></div>
+<script src="daghta-card.js"></script>
 <script>
 (function(){
   var $=function(i){return document.getElementById(i)};
@@ -355,6 +356,7 @@ html.bw .cover{padding-bottom:24px}html.bw .cover::after{display:none}
     h+='<div><div class="filters"><button class="chip" data-a="flt" data-v="all" aria-pressed="'+(S.filter==='all')+'">كل الأسئلة</button><button class="chip" data-a="flt" data-v="wrong" aria-pressed="'+(S.filter==='wrong')+'">الأخطاء فقط</button></div>';
     var body='';A.forEach(function(p){S.paper[p.k].forEach(function(it){body+=rvHTML(p.k,it)})});
     h+=(body||'<p class="hint">ما فيه أخطاء 👏</p>')+'</div></div>';app.innerHTML=h;
+    try{if(window.DaghtaCard)DaghtaCard.after(app.querySelector('.stack > .box'))}catch(x){}
   }
 
   /* ===== الأحداث ===== */
