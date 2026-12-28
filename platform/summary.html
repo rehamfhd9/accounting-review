@@ -375,6 +375,7 @@ mark.hy{background:var(--hy)}mark.ho{background:var(--ho)}mark.hg{background:var
       case 'terms':return'<div class="blk tterm"><table dir="ltr"><thead><tr><th>English Term</th><th dir="rtl">المقابل العربي</th></tr></thead><tbody>'+b.rows.map(function(r){return'<tr><td>'+esc(r[0])+'</td><td dir="rtl">'+esc(r[1])+'</td></tr>'}).join('')+'</tbody></table>'+(b.p?'<p class="gp">'+esc(b.p)+'</p>':'')+'</div>';
       case 'defs':return'<div class="dlist blk big" dir="ltr">'+b.items.map(function(r){return'<div class="dd"><p class="dt"><b>'+esc(r[0])+'</b> <i dir="rtl">('+esc(r[1])+')</i></p><p class="dm">'+esc(r[2])+'</p>'+(r[3]?'<p class="dx"><span>Workplace Example:</span> '+esc(r[3])+'</p>':'')+'</div>'}).join('')+'</div>'+(b.p?'<p class="gp">'+esc(b.p)+'</p>':'');
       case 'passage':return'<div class="passage blk"><div class="pl"><b dir="ltr">Reading Passage</b>'+(b.p?'<small>'+esc(b.p)+'</small>':'')+'</div><p dir="ltr">'+esc(b.text)+'</p></div>';
+      case 'html':return'<div class="blk rawh" style="overflow-x:auto;max-width:100%">'+b.html+'</div>';
       case 'table':return'<div class="blk'+((b.eq&&b.rows.length>5)||(sid==='gov'&&b.rows.length>2)?' big':'')+'"><table'+(b.eq?' class="eq"':'')+'><thead><tr>'+b.head.map(function(h){return'<th>'+esc(h)+'</th>'}).join('')+'</tr></thead><tbody>'+b.rows.map(function(r){return'<tr>'+r.map(function(c){return'<td>'+fm(c)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>';
     }
     return'';
