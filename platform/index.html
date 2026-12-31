@@ -268,7 +268,7 @@ footer{border-color:var(--glb)}
     $('upd').textContent='آخر تحديث: '+fmt(D.updated);
     var nx=S.filter(function(s){var n=left(s);return n!=null&&n>=0&&!isDone(s)}).sort(function(a,b){return left(a)-left(b)})[0];
     var nb=$('next');if(nb){if(nx){var n=left(nx);nb.hidden=false;nb.setAttribute('data-s',nx.id);nb.innerHTML='<div class="nx-l"><span>الاختبار القادم</span><b>'+esc(nx.name)+'</b><small>'+DAYS[exD(nx).getDay()]+' '+exD(nx).getDate()+'/'+(exD(nx).getMonth()+1)+' · 5:45 م</small></div><div class="nx-n"><b>'+(n===0?'اليوم':n===1?'يوم':n===2?'يومان':n)+'</b><small>'+(n===0?'بالتوفيق 🤍':n===1?'واحد':n===2?'':n<=10?'أيام':'يومًا')+'</small></div>'+(nx.links&&nx.links.digital?'<a class="nx-a" href="'+esc(enc(nx.links.digital))+'">ابدأ المراجعة ←</a>':'');}else nb.hidden=true}
-    if(nb&&S.length&&S.every(function(s){return isDone(s)})){
+    if(nb&&S.length&&S.every(function(s){var d=exD(s);return isDone(s)||(d&&Date.now()>=d.getTime()+45*6e4)})){
       var me={n:0,a:0,sum:0};S.forEach(function(s){try{var h=JSON.parse(localStorage.getItem('exam-hist-'+s.id)||'[]');if(Array.isArray(h)&&h.length){var b=0;h.forEach(function(x){if(x&&typeof x.p==='number'&&x.p>b)b=x.p});me.n++;me.a+=h.length;me.sum+=b}}catch(e){}});
       nb.hidden=false;nb.className='fin';nb.removeAttribute('data-s');
       nb.innerHTML='<div class="f-ic">🎓</div><h3>خلّصنا الاختبارات!</h3><p>'+S.length+' مواد في 12 يومًا، وكل وحدة فيها ملخص واختبار. فخورين بكل من ذاكر هنا وتعب وسهر، وما بقي إلا فرحة النتائج بإذن الله 🤍</p>'
