@@ -173,6 +173,32 @@ footer{border-color:var(--glb)}
 .sub.done{opacity:.55;filter:saturate(.45)}
 .sub.done:hover{opacity:.85}
 .sub.done .exd{font-weight:700} .sub.done .act{filter:grayscale(1);opacity:.6;box-shadow:none!important}
+
+/* انتهاء الاختبارات */
+.sub.done,.sub.done:hover{opacity:1;filter:none}.sub.done .act{filter:none;opacity:1}.exd.past{opacity:1}
+#next.fin{display:block;text-align:center;padding:22px 18px 26px;background:radial-gradient(120% 90% at 50% 0%,rgba(233,216,184,.35),transparent 65%),var(--surface)}
+#next.fin .f-ic{font-size:34px;line-height:1}
+#next.fin h3{margin:8px 0 4px;font-size:21px;color:var(--wine)}
+[data-theme=dark] #next.fin h3{color:#EC9AB3}
+#next.fin p{margin:0 auto;max-width:34em;font-size:14.5px;line-height:1.8;color:var(--muted)}
+#next.fin .f-bar{height:9px;border-radius:99px;background:var(--line);margin:14px auto 6px;max-width:320px;overflow:hidden}
+#next.fin .f-bar i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#3F6B5A,#7F1D3F);animation:fbar 1.4s ease-out}
+@keyframes fbar{from{width:0}}
+#next.fin .f-ok{font-size:13px;font-weight:800;color:#3F6B5A}
+[data-theme=dark] #next.fin .f-ok{color:#9FD1BC}
+#next.fin .f-st{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 4px}
+#next.fin .f-st span{background:var(--bg,transparent);border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-size:12.5px;color:var(--muted);min-width:78px}
+#next.fin .f-st b{display:block;font-size:19px;color:var(--ink,inherit)}
+#next.fin .f-me{margin-top:10px;font-size:13px;font-weight:700;color:var(--wine)}
+[data-theme=dark] #next.fin .f-me{color:#EC9AB3}
+.sub.done .exd.past b{color:#3F6B5A}
+#finM{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(20,10,14,.45);padding:20px}
+#finM .fm{background:#FBF8F2;border-radius:22px;max-width:360px;width:100%;padding:24px 20px 18px;text-align:center;box-shadow:0 20px 60px -20px rgba(0,0,0,.5);animation:rise .4s ease-out}
+[data-theme=dark] #finM .fm{background:#2B2024}
+#finM .fm b{display:block;font-size:20px;margin:8px 0 6px;color:var(--wine)}
+[data-theme=dark] #finM .fm b{color:#EC9AB3}
+#finM .fm p{margin:0 0 16px;font-size:14px;line-height:1.8;color:var(--muted)}
+#finM button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:10px 26px;background:var(--wine);color:#fff;cursor:pointer}
 </style>
 </head>
 <body>
@@ -242,6 +268,18 @@ footer{border-color:var(--glb)}
     $('upd').textContent='آخر تحديث: '+fmt(D.updated);
     var nx=S.filter(function(s){var n=left(s);return n!=null&&n>=0&&!isDone(s)}).sort(function(a,b){return left(a)-left(b)})[0];
     var nb=$('next');if(nb){if(nx){var n=left(nx);nb.hidden=false;nb.setAttribute('data-s',nx.id);nb.innerHTML='<div class="nx-l"><span>الاختبار القادم</span><b>'+esc(nx.name)+'</b><small>'+DAYS[exD(nx).getDay()]+' '+exD(nx).getDate()+'/'+(exD(nx).getMonth()+1)+' · 5:45 م</small></div><div class="nx-n"><b>'+(n===0?'اليوم':n===1?'يوم':n===2?'يومان':n)+'</b><small>'+(n===0?'بالتوفيق 🤍':n===1?'واحد':n===2?'':n<=10?'أيام':'يومًا')+'</small></div>'+(nx.links&&nx.links.digital?'<a class="nx-a" href="'+esc(enc(nx.links.digital))+'">ابدأ المراجعة ←</a>':'');}else nb.hidden=true}
+    if(nb&&S.length&&S.every(function(s){return isDone(s)})){
+      var me={n:0,a:0,sum:0};S.forEach(function(s){try{var h=JSON.parse(localStorage.getItem('exam-hist-'+s.id)||'[]');if(Array.isArray(h)&&h.length){var b=0;h.forEach(function(x){if(x&&typeof x.p==='number'&&x.p>b)b=x.p});me.n++;me.a+=h.length;me.sum+=b}}catch(e){}});
+      nb.hidden=false;nb.className='fin';nb.removeAttribute('data-s');
+      nb.innerHTML='<div class="f-ic">🎓</div><h3>خلّصنا الاختبارات!</h3><p>'+S.length+' مواد في 12 يومًا، وكل وحدة فيها ملخص واختبار. فخورين بكل من ذاكر هنا وتعب وسهر، وما بقي إلا فرحة النتائج بإذن الله 🤍</p>'
+        +'<div class="f-bar"><i></i></div><div class="f-ok">✓ '+S.length+' من '+S.length+' مواد</div>'
+        +'<div class="f-st"><span><b>'+S.length+'</b>ملخصات</span><span><b>'+S.length+'</b>اختبارات</span><span><b>639</b>سؤالًا</span></div>'
+        +(me.n?'<div class="f-me">إنجازك: '+(me.a===1?'محاولة واحدة':me.a===2?'محاولتان':me.a<=10?me.a+' محاولات':me.a+' محاولة')+' في '+(me.n===1?'مادة واحدة':me.n===2?'مادتين':me.n+' مواد')+'، ومتوسط أفضل نتائجك '+Math.round(me.sum/me.n)+'% 👏</div>':'')
+        +'<p style="margin-top:10px;font-size:13px">المنصة باقية لكم للمراجعة متى ما احتجتوا.</p>';
+      var seen=false;try{seen=localStorage.getItem('diploma-fin-1')==='1'}catch(e){}
+      if(!seen&&!document.getElementById('finM')){var m=document.createElement('div');m.id='finM';m.innerHTML='<div class="fm"><div style="font-size:38px">🎉</div><b>مبروك الانتهاء!</b><p>خلصتوا اختبارات الفصل كلها. يعطيكم العافية على التعب، وبالتوفيق في النتائج 🤍</p><button type="button">شكرًا 🤍</button></div>';
+        m.addEventListener('click',function(e){if(e.target===m||e.target.tagName==='BUTTON'){m.remove();try{localStorage.setItem('diploma-fin-1','1')}catch(x){}}});document.body.appendChild(m)}
+    }
     var q=nz($('q').value.trim()),h='';
     S.map(function(s,i){return[s,i]}).sort(function(x,y){var a=left(x[0]),b=left(y[0]);var ua=a==null?999:(isDone(x[0])?500+(-a):a),ub=b==null?999:(isDone(y[0])?500+(-b):b);return(ua-ub)||(x[1]-y[1])}).map(function(x){return x[0]}).filter(function(s){return!q||nz(s.name).indexOf(q)>=0||nz(s.desc).indexOf(q)>=0||nz(s.kw).indexOf(q)>=0}).forEach(function(s,ix){
       var L=s.links||{};
